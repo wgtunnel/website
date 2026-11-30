@@ -45,3 +45,12 @@
   margin-left: 2.5rem;
   color: var(--text);
 }
+
+.sponsorsBody {
+  margin: 0 2.5rem;
+}
+
+.sponsorsIntro {
+  margin: 0.5rem 0 0;
+  color: var(--text-muted);
+}

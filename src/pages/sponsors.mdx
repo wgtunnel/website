@@ -1,0 +1,54 @@
+---
+title: Sponsors
+description: The sponsors who keep WG Tunnel going, and how to become one.
+---
+
+import { SiGithubsponsors } from 'react-icons/si';
+import OutlinedIconButton from '../components/buttons/OutlinedIconButton';
+import Sponsors from '../components/Sponsors';
+
+# Sponsors
+
+WG Tunnel would not be possible without the sponsors that keep it going. Thank you so much to
+everyone below, and to everyone who supports the project privately. ❤️
+
+<Sponsors />
+
+## Become a sponsor
+
+Monthly sponsors on GitHub and patrons on Liberapay are recognized here and in the WG Tunnel
+READMEs, as long as their support is public. Every public Liberapay patron is listed at least as a
+Supporter.
+
+| Tier | Recognition |
+|---|---|
+| 🌱 Supporter, $3/month | Your name on this page |
+| ⭐ Backer, $10/month | Your avatar on this page and in the WG Tunnel READMEs |
+| 🚀 Sponsor, $25/month | A larger avatar, plus a thank-you in release notes |
+| 🏆 Top Sponsor, $100/month | Your logo and link at the top of this page and the READMEs, plus a thank-you in release notes |
+
+<div className="download-container">
+    <OutlinedIconButton
+        onClick={() => {
+            window.open('https://github.com/sponsors/zaneschepke', '_blank')
+        }}
+        label="Sponsor on GitHub"
+        icon={SiGithubsponsors}
+    />
+</div>
+
+Prefer another platform? See [all the ways to donate](/donate).
+
+## Fund a feature
+
+Want a specific feature sooner? You can put a one-time donation toward its issue.
+
+- **GitHub Sponsors:** make a one-time sponsorship, then comment `/fund` on the feature's issue.
+- **Ko-fi:** write the issue in your donation message, like `desktop#120` or the issue link.
+
+Your donation is added to that feature's funding total, shown in a comment on the issue. Features
+are prioritized once they reach their funding goal. Funding helps decide what gets worked on next,
+but isn't a guarantee or a timeline.
+
+Monthly sponsorships and Liberapay donations count as general support and can't be put toward a feature. If you forgot to name an
+issue, contact [support@wgtunnel.com](mailto:support@wgtunnel.com).

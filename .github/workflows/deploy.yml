@@ -5,6 +5,9 @@ on:
     branches:
       - master
   workflow_dispatch:
+  # Sent by wgtunnel/sponsors when the sponsor list changes.
+  repository_dispatch:
+    types: [sponsors-updated]
 jobs:
   build:
     name: Build Docusaurus

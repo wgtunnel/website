@@ -1,0 +1,126 @@
+.sponsors {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin: 1.5rem 0 2.5rem;
+}
+
+.tierTitle {
+    margin: 0 0 0.9rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.sponsor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+}
+
+.sponsor:hover {
+    border-color: rgba(118, 190, 189, 0.35);
+    color: var(--text);
+    text-decoration: none;
+}
+
+.sponsor:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.avatar {
+    object-fit: cover;
+    background: var(--surface-elevated);
+}
+
+.initial {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 1.4em;
+}
+
+.name {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.xl { width: 11rem; }
+.xl .avatar { width: 96px; height: 96px; border-radius: 22px; }
+.xl .name { font-size: 1.05rem; }
+
+.lg { width: 8.5rem; }
+.lg .avatar { width: 64px; height: 64px; border-radius: 50%; }
+.lg .name { font-size: 0.95rem; }
+
+.md { width: 7rem; padding: 0.75rem; }
+.md .avatar { width: 44px; height: 44px; border-radius: 50%; }
+.md .name { font-size: 0.85rem; }
+
+.names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.names a {
+    display: inline-block;
+    padding: 0.35rem 0.8rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.names a:hover {
+    border-color: rgba(118, 190, 189, 0.35);
+    text-decoration: none;
+}
+
+.empty {
+    color: var(--text-muted);
+}
+
+.more {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.4rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.anonymous {
+    display: inline-block;
+    padding: 0.35rem 0.8rem;
+    border: 1px dashed var(--border);
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}

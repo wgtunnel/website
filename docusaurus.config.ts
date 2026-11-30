@@ -53,6 +53,8 @@ const config: Config = {
         },
     ],
 
+    plugins: ['./plugins/sponsors.ts'],
+
     presets: [
         [
             'classic',
@@ -247,6 +249,10 @@ const config: Config = {
                         {
                             label: 'FAQ',
                             to: '/docs/faq',
+                        },
+                        {
+                            label: 'Sponsors',
+                            to: '/sponsors',
                         },
                         {
                             label: 'Privacy Policy',
