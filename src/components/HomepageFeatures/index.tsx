@@ -92,7 +92,7 @@ const FeatureList: FeatureItem[] = [
     Svg: PiCodeBold,
     description: (
       <>
-        Fully open source, with no telemetry, ads, or proprietary code. Funded entirely by small-dollar donations from the community, with no investors or corporate interests.
+        Fully open source, with no telemetry, ads, or proprietary code. Funded by donations, mostly small-dollar contributions from the community, with no investors and no strings attached.
       </>
     ),
   },
