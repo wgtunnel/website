@@ -68,3 +68,42 @@ table td {
 .tabs__item {
   border: none !important;
 }
+
+.theme-admonition {
+  --admonition-accent: var(--primary);
+  --admonition-bg: var(--primary-dim);
+  background: var(--admonition-bg) !important;
+  border: none !important;
+  border-left: 3px solid var(--admonition-accent) !important;
+  border-radius: 10px;
+  box-shadow: none !important;
+  color: var(--text) !important;
+  padding: 0.9rem 1.1rem;
+}
+
+.theme-admonition-warning,
+.theme-admonition-caution {
+  --admonition-accent: #e0b45c;
+  --admonition-bg: rgba(224, 180, 92, 0.1);
+}
+
+.theme-admonition-danger {
+  --admonition-accent: #e07a7a;
+  --admonition-bg: rgba(224, 122, 122, 0.1);
+}
+
+.theme-admonition [class^='admonitionHeading'] {
+  color: var(--admonition-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.35rem;
+}
+
+.theme-admonition [class^='admonitionIcon'] svg {
+  fill: var(--admonition-accent);
+}
+
+.theme-admonition [class^='admonitionContent'] a {
+  color: var(--primary);
+}

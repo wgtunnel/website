@@ -6,6 +6,16 @@ sidebar_position: 100
 
 This section addresses commonly asked questions about WG Tunnel.
 
+## Does WG Tunnel sell VPN subscriptions?
+
+No. WG Tunnel is a free, open-source VPN client and does not sell VPN servers, hosting, or
+subscriptions. There are Telegram channels actively impersonating WG Tunnel to sell VPN
+subscriptions. These are scams and are not affiliated with the project.
+
+The only official community channels are [Telegram](https://t.me/wgtunnel) and
+[Matrix](https://matrix.to/#/#wg-tunnel-space:matrix.org). No one from WG Tunnel will ever message
+you first asking for payment.
+
 ## Is WG Tunnel supported on Android TV?
 
 Yes, WG Tunnel is supported on Android TV.
