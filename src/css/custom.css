@@ -107,3 +107,155 @@ table td {
 .theme-admonition [class^='admonitionContent'] a {
   color: var(--primary);
 }
+
+/* WireGuard configs, colored like the app's config editor */
+.language-ini .token.section {
+    color: #bb86fc !important;
+    font-weight: bold;
+}
+
+.language-ini .token.key {
+    color: #03dac5 !important;
+}
+
+.language-ini .token.value,
+.language-ini .token.punctuation:not(.section) {
+    color: var(--prism-color) !important;
+}
+
+.language-ini .token.comment {
+    color: #8a8a8a !important;
+    font-style: italic;
+}
+
+/* Feature status chips in feature tables (plugins/remark-feature-status.ts) and their legend. */
+.ft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ft-yes {
+  color: var(--ifm-color-primary);
+  background: rgba(118, 190, 189, 0.14);
+  font-size: 15px;
+}
+
+.ft-root {
+  color: #e0b45c;
+  background: rgba(224, 180, 92, 0.14);
+}
+
+.ft-no {
+  color: rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.ft-na {
+  color: rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.ft-noted {
+  position: relative;
+  display: inline-flex;
+}
+
+.ft-note {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.ft-noted > .ft-note {
+  position: absolute;
+  top: -6px;
+  left: calc(100% + 2px);
+}
+
+.ft-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-bottom: var(--ifm-leading);
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--ifm-background-surface-color);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+}
+
+.ft-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Platform badges and side-by-side cards (src/components/Platform). */
+.pf {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  margin: 0 2px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: 0.15em;
+  white-space: nowrap;
+}
+
+h2 .pf,
+h3 .pf {
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.pf-android {
+  color: #8fd19e;
+  background: rgba(143, 209, 158, 0.13);
+}
+
+.pf-desktop {
+  color: #9db8e8;
+  background: rgba(157, 184, 232, 0.13);
+}
+
+.pf-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: var(--ifm-leading);
+}
+
+.pf-card {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--ifm-background-surface-color);
+}
+
+.pf-card > .pf {
+  margin: 0 0 8px;
+}
+
+.pf-card > p:last-child,
+.pf-card > ul:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+  .pf-split {
+    grid-template-columns: 1fr;
+  }
+}

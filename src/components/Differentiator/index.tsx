@@ -1,5 +1,6 @@
 import React, {ReactNode} from 'react';
 import Heading from '@theme/Heading';
+import Link from '@docusaurus/Link';
 import styles from './styles.module.css';
 
 export default function Differentiator(): ReactNode {
@@ -18,9 +19,9 @@ export default function Differentiator(): ReactNode {
                             when you have no network connection and it will automatically connect the moment
                             you're online.
                         </p>
-                        <a href="/docs/deferred-endpoint-bootstrapping" className={styles.learnMore}>
+                        <Link to="/docs/deferred-endpoint-bootstrapping" className={styles.learnMore}>
                             Learn how this works →
-                        </a>
+                        </Link>
                     </div>
                     <div className={styles.compareCol}>
                         <div className={`${styles.compareRow} ${styles.otherClients}`}>

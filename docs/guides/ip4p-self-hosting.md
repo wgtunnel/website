@@ -7,7 +7,7 @@ sidebar_position: 1
 If you're self-hosting a WireGuard server at home and your ISP puts you behind CGNAT (Carrier-Grade
 NAT), you don't have a stable public IPv4 address to give clients, and you can't port-forward your way
 around it. [natmap](https://github.com/heiher/natmap) by heiher solves this with NAT hole-punching
-combined with the same IP4P address format that [WG Tunnel decodes automatically](/docs/common/dns#ip4p-endpoints),
+combined with the same IP4P address format that [WG Tunnel decodes automatically](/docs/dns#ip4p-endpoints),
 letting you connect to a home server behind CGNAT using a plain domain name, with no manual endpoint
 updates when your public IP or port changes.
 
@@ -39,7 +39,7 @@ Your WireGuard Server (ex. 192.168.0.2:6000)
 ```
 
 natmap doesn't touch your WireGuard traffic, it just keeps a DNS record pointed at wherever your
-CGNAT'd connection is currently reachable, using an encoding [WG Tunnel already understands](/docs/common/dns#ip4p-endpoints).
+CGNAT'd connection is currently reachable, using an encoding [WG Tunnel already understands](/docs/dns#ip4p-endpoints).
 
 ## Setting up natmap
 
@@ -85,7 +85,7 @@ Cloudflare that you can adapt for another provider.
 Once your domain resolves to the IP4P-encoded AAAA record, use that domain as the peer's `Endpoint` in
 your WireGuard config, same as any other hostname-based endpoint:
 
-```shell
+```ini
 [Peer]
 PublicKey = ...
 Endpoint = your-domain.example.com:0
@@ -94,5 +94,5 @@ Endpoint = your-domain.example.com:0
 The port in the config doesn't matter here since IP4P always overrides it with the port encoded in the
 DNS record. WG Tunnel resolves the domain, detects the IP4P format automatically, and connects to the
 real IPv4 address and port, including on reconnects, since
-[Dynamic DNS Recovery](/docs/common/tunnels#dynamic-dns-recovery) re-checks this the same way after a
+[Dynamic DNS Recovery](/docs/tunnel-recovery#dynamic-dns-recovery) re-checks this the same way after a
 failure.

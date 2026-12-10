@@ -1,6 +1,7 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import remarkFeatureStatus from './plugins/remark-feature-status';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
@@ -53,7 +54,31 @@ const config: Config = {
         },
     ],
 
-    plugins: ['./plugins/sponsors.ts'],
+    plugins: [
+        './plugins/sponsors.ts',
+        [
+            '@docusaurus/plugin-client-redirects',
+            {
+                // Old docs URLs from before the features restructure. Some are linked from the
+                // Android and desktop apps (e.g. /docs/android/settings#remote-app-control-with-intents),
+                // so they must keep working. Anchors are forwarded to the new page.
+                redirects: [
+                    {from: '/docs/common/tunnels', to: '/docs/tunnels'},
+                    {from: '/docs/android/tunnels', to: '/docs/tunnels'},
+                    {from: '/docs/common/dns', to: '/docs/dns'},
+                    {from: '/docs/common/kill-switch', to: '/docs/kill-switch'},
+                    {from: ['/docs/common/proxy-mode', '/docs/proxy-mode'], to: '/docs/app-modes#proxy'},
+                    {from: '/docs/common/seamless-recovery', to: '/docs/tunnel-recovery'},
+                    {from: '/docs/android/settings', to: '/docs/android/integrations'},
+                    {from: '/docs/android/advanced-uses', to: '/docs/android/work-profiles'},
+                    {from: '/docs/desktop/settings', to: '/docs/desktop/platform-notes'},
+                    {from: '/docs/category/common-features', to: '/docs/features'},
+                    {from: '/docs/android/app-modes', to: '/docs/app-modes'},
+                    {from: '/docs/category/desktop', to: '/docs/desktop/platform-notes'},
+                ],
+            },
+        ],
+    ],
 
     presets: [
         [
@@ -61,6 +86,7 @@ const config: Config = {
             {
                 docs: {
                     sidebarPath: './sidebars.ts',
+                    remarkPlugins: [remarkFeatureStatus],
                     editUrl:
                         'https://github.com/wgtunnel/website/tree/master',
                     showLastUpdateTime: true,
@@ -266,7 +292,7 @@ const config: Config = {
         prism: {
             theme: prismThemes.dracula,
             darkTheme: prismThemes.dracula,
-            additionalLanguages: ['bash', 'powershell'],
+            additionalLanguages: ['bash', 'powershell', 'ini'],
         },
     } satisfies Preset.ThemeConfig,
 };

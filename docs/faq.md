@@ -18,9 +18,8 @@ you first asking for payment.
 
 ## Is WG Tunnel supported on Android TV?
 
-Yes, WG Tunnel is supported on Android TV.
-
-Amazon Fire TV is not officially supported, but the app works when sideloaded.
+Yes. Some features that rely on things Android TV doesn't have are hidden there. Amazon Fire TV isn't
+officially supported, but the app works when sideloaded.
 
 ## What is the difference between WG Tunnel's app flavors?
 
@@ -36,15 +35,9 @@ Comparison of the three flavors:
 
 ## Does WG Tunnel work with Android Auto?
 
-Yes, WG Tunnel is compatible with Android Auto by leveraging the [split tunneling](/docs/android/tunnels#split-tunneling) feature.
+Yes, WG Tunnel is compatible with Android Auto by leveraging the [split tunneling](/docs/split-tunneling) feature.
 
-To enable compatibility, use [split tunneling](/docs/android/tunnels#split-tunneling) to exclude the Android Auto app package from the tunnel.
-
-## Why are some features unavailable on Android TV?
-
-Android TV lacks certain capabilities and security features available on mobile Android devices.
-
-As a result, some WG Tunnel features are disabled on Android TV to ensure compatibility.
+To enable compatibility, use [split tunneling](/docs/split-tunneling) to exclude the Android Auto app package from the tunnel.
 
 ## Why does WG Tunnel require location permissions for auto-tunneling?
 
@@ -52,9 +45,15 @@ Android classifies Wi-Fi SSIDs as precise location information. For WG Tunnel to
 
 To circumvent this, WG Tunnel supports alternative [Wi-Fi detection methods](/docs/auto-tunneling#wi-fi-detection-method-android-only) like [Shizuku](https://shizuku.rikka.app/).
 
+macOS has the same rule: WG Tunnel needs Location Services permission to read the Wi-Fi name. WG
+Tunnel never tracks your location.
+
 ## How do I exclude my local network from the tunnel to access local services and devices?
 
-When editing a tunnel’s configuration, you can use the *Exclude LAN* action button for each peer. This automatically excludes all private IP address blocks from the tunnel by adding only public IP address blocks to the `AllowedIPs` configuration.
+On Android, when editing a tunnel’s configuration, you can use the [Exclude LAN Networks](/docs/tunnels#exclude-lan-networks) action for each peer. This automatically excludes all private IP address blocks from the tunnel by adding only public IP address blocks to the `AllowedIPs` configuration.
+
+On any platform, you can also add [DisallowedIPs](/docs/tunnels#disallowedips) to the peer, like
+`DisallowedIPs = 192.168.1.0/24`, to keep just those ranges out.
 
 > **Tip**: For more precise IP exclusions, use the [AllowedIPs Calculator](https://www.procustodibus.com/blog/2021/03/wireguard-allowedips-calculator/) to generate a custom `AllowedIPs` list.
 
@@ -64,9 +63,9 @@ This is technically possible via automation apps like [Tasker](https://tasker.jo
 
 ## Does WG Tunnel support desktop?
 
-Yes, WG Tunnel ships a native desktop client for Windows and Linux, sharing the same tunnel engine as
-the Android app. See the [Download](/download) page for install options. macOS support isn't available
-yet, but is planned for a future release.
+Yes, WG Tunnel ships a native desktop client for Windows, macOS (Apple Silicon), and Linux, sharing the
+same tunnel engine as the Android app. See the [Download](/download) page for install options, and
+[Platform Notes](/docs/desktop/platform-notes) for what differs on each platform.
 
 ## Does WG Tunnel support Wayland?
 
@@ -75,25 +74,14 @@ managers or compositors that don't support Wayland yet.
 
 ## Does WG Tunnel ship as a Snap, Flatpak, or AppImage?
 
-No, and there's no plan currently to add these. WG Tunnel's daemon runs as a real system service
-(via systemd where available) to manage routes, firewall rules, and boot-time features like the kill
-switch and tunnel restoration. Snap and Flatpak's sandboxing isn't built for apps that need to install, update,
-and communicate with a system-level daemon: the daemon would have to be shipped and updated entirely
-outside the sandbox, which introduces daemon/app version-compatibility handling and a lot of extra
-setup friction for very little benefit over the existing native packages. See the
-[Download](/download) page for the officially supported install methods per distro.
+No, and there's no plan to. WG Tunnel's daemon runs as a system service to manage routes, the firewall,
+and boot-time protection, and Snap and Flatpak sandboxes aren't built for installing and updating a
+system service alongside the app. See the [Download](/download) page for the supported packages.
 
 ## Is kernel mode support planned for Android or desktop?
 
-Not currently, for either platform. Android had a root-based kernel mode (using the device's in-kernel
-WireGuard module) prior to v5.0.0, but it was removed as the app shifted toward a fully userspace-focused
-architecture. Maintaining kernel mode on top of the deeper backend integration introduced in v5 would
-have required ongoing effort that wasn't sustainable alongside the features people were actively
-requesting, and the official WireGuard Android app already provides a solid kernel mode implementation,
-so there wasn't enough unique value in duplicating it. Desktop was built userspace-only from the start
-for the same reason.
-
-Kernel mode isn't on the current roadmap for either platform due to its maintenance burden and
-limitations (single active tunnel constraints aside, it doesn't fit well with features like the kill
-switch, seamless recovery, or deferred endpoint bootstrapping), but it's not permanently ruled out
-either if project needs change in the future.
+Not currently. Android had a root-based kernel mode before 5.0.0, but it was removed when the app moved
+to a fully userspace engine, and desktop has been userspace-only from the start. Kernel mode doesn't fit
+features like the kill switch, seamless recovery, and deferred endpoint bootstrapping, and the official WireGuard
+Android app already offers a good kernel mode. It isn't ruled out for good, but it isn't on the
+roadmap.

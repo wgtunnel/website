@@ -3,6 +3,6 @@
   "position": 3,
   "link": {
     "type": "generated-index",
-    "description": "Features and settings specific to the WG Tunnel Android app."
+    "description": "Features that only exist in the WG Tunnel Android app. For features shared with desktop, see Features."
   }
 }

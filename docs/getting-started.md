@@ -43,10 +43,13 @@ To work with WG Tunnel, a provider must:
 Consider each provider's logging policy and privacy reputation before choosing.
 :::
 
-A few common options:
+## Adding Your First Tunnel
 
-| Provider | Cost | Config export |
-|---|---|---|
-| [Mullvad VPN](https://mullvad.net/en) | Paid | [WireGuard configuration generator](https://mullvad.net/en/account/wireguard-config) (requires a paid account) |
-| [Proton VPN](https://protonvpn.com/) | Free or paid | [WireGuard configuration guide](https://protonvpn.com/support/wireguard-configurations) (free accounts supported) |
-| [Cloudflare WARP](https://one.one.one.one/) | Free | [wgcf](https://github.com/ViRb3/wgcf) (unofficial third-party tool) |
+1. Install WG Tunnel from the [Download](/download) page.
+2. Get a `.conf` file (or a QR code) from your server or provider.
+3. In the app, tap **+** and import it. See [Import and Export](/docs/tunnels#import-and-export) for
+   every way to add a tunnel.
+4. Turn the tunnel on.
+
+From there, see [Features](/docs/features) for everything else WG Tunnel can do, like
+[auto-tunneling](/docs/auto-tunneling) and the [kill switch](/docs/kill-switch).

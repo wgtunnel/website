@@ -1,0 +1,66 @@
+---
+sidebar_position: 4
+slug: /app-modes
+---
+
+# App Modes
+
+**App mode** in Settings decides how WG Tunnel carries your traffic:
+
+- **VPN**: A standard system-wide VPN. All traffic (or, on Android, the apps you choose with
+  [split tunneling](/docs/split-tunneling)) goes through the tunnel.
+- **Local proxy**: Runs the tunnel behind a proxy on your own device, so only apps you point at it use
+  the tunnel. Useful for routing a browser, AdGuard, or other firewall apps through WG Tunnel. See
+  [below](#proxy).
+- **Lockdown** <Android />: Android's form of the [kill switch](/docs/kill-switch#android-lockdown).
+  Traffic is blocked outside the tunnel at all times, even with no tunnel running.
+
+<Desktop /> The [kill switch](/docs/kill-switch#desktop) is a separate toggle that works with either
+VPN or Local proxy mode, so there's no Lockdown mode.
+
+Android had a root-based kernel mode before 5.0.0; see the
+[FAQ](/docs/faq#is-kernel-mode-support-planned-for-android-or-desktop) for why it was removed.
+
+## Local Proxy {/* #proxy */}
+
+Local proxy mode exposes the tunnel as a SOCKS5 and/or HTTP proxy on your own device, instead of
+capturing system traffic. Point a proxy-aware app (like a browser) at it, or put another VPN,
+filter, or firewall app in front of it. Each proxy's bind address and port can be changed in the
+proxy settings.
+
+```text
+Apps
+  │
+  ▼
+Local proxy (HTTP/SOCKS5)
+  │
+  ▼
+Userspace tunnel (gVisor netstack)
+  │
+  ▼
+WireGuard server
+```
+
+### With AdGuard or a Firewall App
+
+A common setup is to run [AdGuard](https://adguard.com) or another firewall app, and send its traffic
+on through WG Tunnel:
+
+1. In WG Tunnel, set **App mode** to **Local proxy** and turn on your tunnel.
+2. In the other app's outbound proxy settings, add a SOCKS5 proxy with the address and port (and
+   credentials, if you set them) from WG Tunnel's proxy settings.
+
+The other app filters your traffic first, then WG Tunnel carries it to your server.
+
+<Android /> Only one app can hold Android's VPN service at a time. WG Tunnel's VPN and Lockdown modes
+use it, but Local proxy doesn't, which leaves it free for AdGuard or another firewall app.
+
+### Other Proxy Options
+
+To share the tunnel with another device on the same network, like a laptop, set the bind address to
+`0.0.0.0` and point that device at this device's IP address and the port. Anyone on that network can
+then use the proxy, so set **Proxy credentials** first.
+
+**Allow SOCKS4 clients** accepts SOCKS4 connections on the SOCKS5 proxy, for clients that only support
+SOCKS4, which is common on Windows. SOCKS4 has no passwords, so it's only available when proxy
+credentials are off.
