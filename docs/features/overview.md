@@ -44,7 +44,9 @@ share the same [core](https://github.com/wgtunnel/core), so most features work t
 | [Encrypted and split DNS](/docs/dns) | DoH/DoT, split DNS by domain, and control over stray DNS requests | ✓ | ✓ |
 | [Encrypted peer resolution](/docs/dns#peer-resolution) | Resolve your server's hostname over DoH or DoT | ✓ | ✓ |
 | [Strict split tunneling](/docs/split-tunneling#strict-split-tunneling) | Stop excluded apps from detecting the VPN or your server's IP | ✓ | — |
-| Packet TTL | Set the TTL of outgoing packets, mainly to hide hotspot sharing from your carrier | ✓ | ✓ |
+| Packet TTL | Set the TTL of outgoing packets, mainly to hide hotspot sharing from your carrier | ✓² | ✓ |
+
+² Not in the [Google Play build](/docs/android/platform-notes#app-flavors).
 
 ## Connection and reliability
 

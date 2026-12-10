@@ -18,20 +18,11 @@ you first asking for payment.
 
 ## Is WG Tunnel supported on Android TV?
 
-Yes. Some features that rely on things Android TV doesn't have are hidden there. Amazon Fire TV isn't
-officially supported, but the app works when sideloaded.
-
+Yes, including Google TV. Amazon Fire TV isn't officially supported, but works when sideloaded. See
+[Android TV](/docs/android/platform-notes#android-tv) for what's different there.
 ## What is the difference between WG Tunnel's app flavors?
 
-WG Tunnel is a fully Free and Open Source Software (FOSS) app across all flavors, meaning users have the right to use, modify, and redistribute it, with the source code publicly available. Unlike some open source apps, none of the flavors include trackers or closed-source dependencies. The main differences lie in distribution channels, enabled features like in-app donation links, and the in-app updater (which allows for easy updates directly within the app).
-
-Comparison of the three flavors:
-
-| Flavor         | Distribution Channels              | In-App Donation Links | In-App Updater              | Notes                                                                                                         |
-|----------------|------------------------------------|-----------------------|-----------------------------|-----------------------------------------------------------------------------------------------------------------|
-| **Google**     | Google Play Store                  | Disabled              | Disabled                    | Required by Google's policies to remove donation links and self-updating mechanisms. Still fully FOSS.        |
-| **F-Droid**    | F-Droid Repositories               | Enabled               | Disabled                    | Optimized for open-source ecosystems; updater disabled to comply with F-Droid's build and distribution rules. |
-| **Standalone** | Nightly builds and GitHub releases | Enabled               | Enabled (on support screen) | Full-featured version for direct downloads; ideal for users wanting the most flexibility.                     |
+See [App Flavors](/docs/android/platform-notes#app-flavors).
 
 ## Does WG Tunnel work with Android Auto?
 
@@ -70,7 +61,8 @@ same tunnel engine as the Android app. See the [Download](/download) page for in
 ## Does WG Tunnel support Wayland?
 
 Yes. The desktop app natively supports Wayland on Linux, with automatic fallback to X11 for window
-managers or compositors that don't support Wayland yet.
+managers or compositors that don't support Wayland yet. See [Linux](/docs/desktop/platform-notes#linux)
+for other Linux requirements.
 
 ## Does WG Tunnel ship as a Snap, Flatpak, or AppImage?
 

@@ -48,6 +48,21 @@ function resolvePlatform(
     return values.includes(resolved) ? resolved : null;
 }
 
+function anchorTarget(): HTMLElement | null {
+    const hash = decodeURIComponent(window.location.hash.slice(1));
+    return hash ? document.getElementById(hash) : null;
+}
+
+function tabForHash(baseId: string, values: string[]): string | null {
+    const panelId = anchorTarget()?.closest('[role="tabpanel"]')?.id;
+    const prefix = `${baseId}-panel-`;
+    if (!panelId?.startsWith(prefix)) {
+        return null;
+    }
+    const value = panelId.slice(prefix.length);
+    return values.includes(value) ? value : null;
+}
+
 function detectDownloadPlatform(): string | null {
     const nav = navigator as Navigator & {userAgentData?: {platform?: string}};
     const platform = (nav.userAgentData?.platform || navigator.platform || '').toLowerCase();
@@ -106,20 +121,27 @@ export default function PlatformTabs({
     aliasesRef.current = aliases ?? {};
     const baseId = React.useId();
 
-    // An explicit ?platform= link wins, including aliases such as windows → desktop.
-    // Otherwise pick the system the browser is running on. State starts at the
-    // default so server HTML and hydration match. The URL stores the tab value.
+    // A #anchor inside a tab wins, then an explicit ?platform= link, including aliases
+    // such as windows → desktop. Otherwise pick the system the browser is running on.
+    // State starts at the default so server HTML and hydration match. The URL stores
+    // the tab value.
     useLayoutEffect(() => {
         const valuesNow = valuesRef.current;
         const map = aliasesRef.current;
+        const anchored = tabForHash(baseId, valuesNow);
         const param = new URLSearchParams(window.location.search).get('platform');
         const detected =
+            anchored ??
             resolvePlatform(param, valuesNow, map) ??
             resolvePlatform(detectDownloadPlatform(), valuesNow, map);
         if (!detected) {
             return;
         }
         setSelected(detected);
+        if (anchored) {
+            // The browser can't scroll to an anchor in a hidden panel, so scroll once it shows
+            requestAnimationFrame(() => anchorTarget()?.scrollIntoView());
+        }
         const url = new URL(window.location.href);
         if (url.searchParams.get('platform') === detected) {
             return;
