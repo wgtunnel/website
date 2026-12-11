@@ -259,3 +259,53 @@ h3 .pf {
     grid-template-columns: 1fr;
   }
 }
+
+/* Feature tables stack each row into a card on small screens: name, description, then the
+   platforms side by side, labeled from the header (plugins/remark-feature-status.ts). */
+@media (max-width: 600px) {
+  table.feature-table,
+  table.feature-table tbody,
+  table.feature-table tr {
+    display: block;
+  }
+
+  table.feature-table thead {
+    display: none;
+  }
+
+  table.feature-table tr {
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--ifm-background-surface-color) !important;
+  }
+
+  table.feature-table td {
+    display: block;
+    padding: 0;
+    text-align: left !important;
+  }
+
+  table.feature-table td:first-child {
+    font-weight: 600;
+  }
+
+  table.feature-table td:nth-child(2) {
+    margin: 4px 0 10px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 15px;
+  }
+
+  table.feature-table td:nth-child(n + 3) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 20px;
+  }
+
+  table.feature-table td:nth-child(n + 3)::before {
+    content: attr(data-label);
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 13px;
+  }
+}

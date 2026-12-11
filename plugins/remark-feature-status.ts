@@ -33,12 +33,39 @@ function chip(cell: Node): Node[] | null {
     return [span('ft-noted', [mark, span('ft-note', [{type: 'text', value: note}])])];
 }
 
-function walk(node: Node): void {
-    if (node.type === 'tableCell') {
-        const replacement = chip(node);
-        if (replacement) node.children = replacement;
-        return;
+function text(node: Node): string {
+    return node.value ?? node.children?.map(text).join('') ?? '';
+}
+
+function setProperties(node: Node, properties: Record<string, string>): void {
+    const data = (node.data ?? {}) as {hProperties?: Record<string, string>};
+    data.hProperties = {...data.hProperties, ...properties};
+    node.data = data;
+}
+
+// Tables with chips get a class, and each cell its column's name, so they can stack on small screens.
+function table(node: Node): void {
+    const [header, ...rows] = node.children ?? [];
+    let chips = false;
+    for (const row of rows) {
+        for (const cell of row.children ?? []) {
+            const replacement = chip(cell);
+            if (replacement) {
+                cell.children = replacement;
+                chips = true;
+            }
+        }
     }
+    if (!chips || !header) return;
+    const labels = (header.children ?? []).map(text);
+    setProperties(node, {className: 'feature-table'});
+    for (const row of rows) {
+        row.children?.forEach((cell, i) => setProperties(cell, {'data-label': labels[i] ?? ''}));
+    }
+}
+
+function walk(node: Node): void {
+    if (node.type === 'table') return table(node);
     node.children?.forEach(walk);
 }
 

@@ -26,18 +26,14 @@ See [App Flavors](/docs/android/platform-notes#app-flavors).
 
 ## Does WG Tunnel work with Android Auto?
 
-Yes, WG Tunnel is compatible with Android Auto by leveraging the [split tunneling](/docs/split-tunneling) feature.
-
-To enable compatibility, use [split tunneling](/docs/split-tunneling) to exclude the Android Auto app package from the tunnel.
+Yes. Use [split tunneling](/docs/split-tunneling) to have Android Auto bypass the tunnel.
 
 ## Why does WG Tunnel require location permissions for auto-tunneling?
 
-Android classifies Wi-Fi SSIDs as precise location information. For WG Tunnel to read the Wi-Fi name (SSID) for auto-tunneling, it requires location permission and location services enabled.
-
-To circumvent this, WG Tunnel supports alternative [Wi-Fi detection methods](/docs/auto-tunneling#wi-fi-detection-method-android-only) like [Shizuku](https://shizuku.rikka.app/).
-
-macOS has the same rule: WG Tunnel needs Location Services permission to read the Wi-Fi name. WG
-Tunnel never tracks your location.
+Android and macOS treat the Wi-Fi name (SSID) as location data, so reading it for Wi-Fi rules needs
+location permission. WG Tunnel never tracks your location. On Android, other
+[Wi-Fi detection methods](/docs/auto-tunneling#wi-fi-detection-method-android-only), like Shizuku,
+avoid it.
 
 ## How do I exclude my local network from the tunnel to access local services and devices?
 
