@@ -182,8 +182,10 @@ For the Interface section's quick actions (Amnezia Compatibility and Mimic proto
 
 ### Rotate Keys
 
-**Rotate keys** generates a new key pair for a tunnel. You'll need to give the new public key to your
-server, since the old key stops working for this tunnel.
+**Rotate keys** generates a new key pair for a tunnel, after asking you to confirm. Add the new public
+key to your server, since the old key stops working for this tunnel. The public key is always shown in
+the tunnel editor, under the private key on Android and below the config on desktop, with a copy
+button. Nothing changes until you save.
 
 ### Live Configuration
 
