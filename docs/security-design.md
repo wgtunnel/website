@@ -1,0 +1,72 @@
+---
+sidebar_position: 99
+---
+
+# Security Design
+
+How WG Tunnel protects your tunnels, and what it trusts. For the features you turn on yourself, like
+the app lock and encrypted backups, see [Security and Backup](/docs/security-and-backup).
+
+## Open Source
+
+Both apps are free and open source, with no trackers, analytics, or accounts. The Android app's
+F-Droid flavor has [reproducible builds](/docs/android/platform-notes#verifying-your-download), so you
+can confirm a download was built from the public code.
+
+## Desktop Architecture
+
+The desktop app is split into parts with different privileges:
+
+- **The app** runs as you, with no special privileges. It shows the UI and stores your tunnels and
+  settings.
+- **The daemon** is a background service that runs as root (or SYSTEM on Windows), since only a
+  privileged process can create network interfaces, change routes, and set firewall rules. It starts
+  at boot, so the [kill switch](/docs/kill-switch) works before you log in.
+- <MacOS /> **The Wi-Fi helper** runs in your login session, because macOS only shares the
+  connected Wi-Fi name with apps you've given Location Services permission. It reads the network name
+  and passes it to the daemon for [auto-tunneling](/docs/auto-tunneling).
+
+### How the App Talks to the Daemon
+
+The daemon is only reachable through a local socket file. It never opens a network port, so nothing
+outside your computer can reach it.
+
+Every command is signed, so a program can't control your tunnels just by connecting to the socket:
+
+1. The first time the app runs, it creates a random 256-bit key in a file in your account's app folder
+   that only your account can read.
+2. Each request is signed with that key (HMAC-SHA256), along with the time it was sent.
+3. The daemon checks the key file before trusting it: it must sit in the app folder of the account
+   that owns it, and be readable only by that account (or, on Windows, by administrators). A file
+   anywhere else, or with looser permissions, is rejected.
+4. The daemon rejects a request whose signature doesn't match, or that is more than 30 seconds old,
+   so a captured request can't be replayed later.
+
+The only unsigned request is the check for whether the daemon is running.
+
+### What the Daemon Keeps
+
+So it can bring tunnels back if the daemon restarts, the daemon keeps a copy of what was running. That
+copy holds private keys, so it lives where only root or SYSTEM can read it, and it's discarded after a
+reboot:
+
+- **Linux**: `/run`, which is in memory and cleared at boot.
+- **macOS**: `/var/run`, cleared at boot.
+- **Windows**: `ProgramData`, restricted to SYSTEM and administrators, and encrypted for SYSTEM.
+
+Your tunnel configs themselves are stored by the app, and
+[encrypted at rest](/docs/security-and-backup#encrypted-storage) with a key from your system keyring.
+
+### When the Daemon Stops
+
+If the daemon stops while the kill switch is on, its firewall rules stay in place, so traffic stays
+blocked instead of leaking. Removing them without the daemon needs administrator permission. See
+[Background Service](/docs/desktop/background-service#status-messages).
+
+For how the kill switch uses each system's firewall, and the leak window at boot on macOS, see
+[Kill Switch](/docs/kill-switch#how-it-works).
+
+## Reporting a Vulnerability
+
+Please report security issues privately, as described in the
+[security policy](https://github.com/wgtunnel/.github/blob/main/SECURITY.md), rather than in a public issue.

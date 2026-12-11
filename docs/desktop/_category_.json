@@ -2,7 +2,7 @@
   "label": "Desktop",
   "position": 4,
   "link": {
-    "type": "doc",
-    "id": "desktop/platform-notes"
+    "type": "generated-index",
+    "description": "Windows, macOS, and Linux specifics, and the background service the desktop app runs. For features shared with Android, see Features."
   }
 }

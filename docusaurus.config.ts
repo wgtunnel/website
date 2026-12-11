@@ -74,7 +74,6 @@ const config: Config = {
                     {from: '/docs/desktop/settings', to: '/docs/desktop/platform-notes'},
                     {from: '/docs/category/common-features', to: '/docs/features'},
                     {from: '/docs/android/app-modes', to: '/docs/app-modes'},
-                    {from: '/docs/category/desktop', to: '/docs/desktop/platform-notes'},
                 ],
             },
         ],

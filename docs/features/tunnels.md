@@ -121,6 +121,10 @@ A few things to know:
   (at least 1280 for a tunnel with an IPv6 address), and follows the network as it changes.
   [Multihop](/docs/multihop) limits the entry to what the network carries when it starts, and
   shrinks the exit to fit.
+  The automatic MTU assumes your own network is the narrowest point on the way to the server. If
+  large downloads stall or some sites won't load, a link further along is probably smaller (common with
+  PPPoE or some mobile networks). Set a lower MTU, like 1380, or 1280, which works almost
+  everywhere.
 - **Ignored keys**: `FwMark`, `Table`, and `SaveConfig` are accepted for compatibility with
   `wg-quick` configs, but have no effect.
 - **Split tunneling**: set either `IncludedApplications` (only these apps use the tunnel) or

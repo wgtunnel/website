@@ -18,6 +18,10 @@ function platform(name: string, label: string) {
 
 export const Android = platform('android', 'Android');
 export const Desktop = platform('desktop', 'Desktop');
+// Desktop operating systems share the desktop color
+export const MacOS = platform('desktop', 'macOS');
+export const Windows = platform('desktop', 'Windows');
+export const Linux = platform('desktop', 'Linux');
 
 // Android and desktop cards side by side
 export function PlatformSplit({children}: Props): React.ReactElement {

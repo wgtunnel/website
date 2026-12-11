@@ -71,4 +71,38 @@ whether or not a tunnel is running.
 - **Local network sharing**: see [above](#allow-lan-traffic). It also applies to full tunnels when the
   kill switch is off.
 - **Protect on system startup**: Blocks all traffic from the moment the WG Tunnel service starts at
-  boot, before you log in, so nothing leaks before your tunnel comes back.
+  boot, before you log in, so nothing leaks before your tunnel comes back. On macOS there's a short gap
+  at boot, see [below](#macos-limitations).
+
+### How It Works
+
+The daemon enforces the kill switch with the operating system's own firewall, in rules kept separate
+from any of your own:
+
+- <Windows /> Windows Filtering Platform rules, in WG Tunnel's own sublayer. With **Protect on system
+  startup** on, they're kept as persistent rules, which Windows enforces at boot before any service
+  starts, even after a crash or power loss.
+- <Linux /> An `nftables` table of its own. With **Protect on system startup** on, a small early boot
+  service puts the rules back before networking starts.
+- <MacOS /> A `pf` anchor. The daemon loads it when it starts at boot, and loads it again if another
+  program reloads the `pf` rules.
+
+Only the daemon itself can reach your server outside the tunnel. That exception is tied to the daemon's
+process, so another app can't use it to slip past the kill switch. Besides that, only local networks
+(if you allow them) and the basics a network connection needs, like DHCP, get through.
+
+If the daemon stops, its rules stay in place, so traffic stays blocked rather than leaking. See
+[Background Service](/docs/desktop/background-service#status-messages) to remove them
+when the daemon can't run.
+
+### macOS Limitations <MacOS /> {/* #macos-limitations */}
+
+These come from macOS itself and affect every VPN app that uses its firewall. Mullvad documents both
+in its [known issues](https://github.com/mullvad/mullvadvpn-app/blob/main/docs/known-issues.md).
+
+- **A short leak window at boot**: macOS clears `pf` rules on every reboot, and has no way to start a
+  service before networking. Until the daemon starts and loads its rules, apps that start early can
+  send traffic outside the tunnel. To avoid it, turn off Wi-Fi (or unplug Ethernet) before shutting
+  down, and wait until your tunnel is connected before opening apps where it matters.
+- **After a macOS update**: on the first start after a system update, macOS has been seen ignoring
+  firewall rules for some traffic. Restarting once more after updating fixes it.
