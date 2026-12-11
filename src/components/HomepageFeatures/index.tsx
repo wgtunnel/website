@@ -5,11 +5,13 @@ import { LiaExchangeAltSolid } from 'react-icons/lia'
 import { BiSolidLockAlt } from 'react-icons/bi'
 import { PiShieldWarningBold, PiCodeBold } from 'react-icons/pi'
 import Heading from '@theme/Heading';
+import Link from '@docusaurus/Link';
 import styles from './styles.module.css';
 
 
 type FeatureItem = {
   title: string;
+  link: string;
   Svg: React.ComponentType<React.ComponentProps<'svg'>>;
   description: ReactNode;
 };
@@ -17,6 +19,7 @@ type FeatureItem = {
 const FeatureList: FeatureItem[] = [
   {
     title: 'Auto-Tunneling',
+    link: '/docs/auto-tunneling',
     Svg: MdOutlineBolt,
     description: (
       <>
@@ -26,6 +29,7 @@ const FeatureList: FeatureItem[] = [
   },
   {
     title: 'Kill Switch',
+    link: '/docs/kill-switch',
     Svg: BiSolidLockAlt,
     description: (
       <>
@@ -35,6 +39,7 @@ const FeatureList: FeatureItem[] = [
   },
   {
     title: 'AmneziaWG Support',
+    link: '/docs/amneziawg',
     Svg: PiShieldWarningBold,
     description: (
       <>
@@ -44,6 +49,7 @@ const FeatureList: FeatureItem[] = [
   },
   {
     title: 'Multihop',
+    link: '/docs/multihop',
     Svg: MdOutlineCallMerge,
     description: (
         <>
@@ -53,6 +59,7 @@ const FeatureList: FeatureItem[] = [
   },
   {
     title: 'Split & Encrypted DNS',
+    link: '/docs/dns',
     Svg: MdDns,
     description: (
       <>
@@ -62,6 +69,7 @@ const FeatureList: FeatureItem[] = [
   },
   {
     title: 'Local Proxy Mode',
+    link: '/docs/app-modes#proxy',
     Svg: LiaExchangeAltSolid,
     description: (
       <>
@@ -71,6 +79,7 @@ const FeatureList: FeatureItem[] = [
   },
   {
     title: 'Tunnel Recovery',
+    link: '/docs/tunnel-recovery',
     Svg: MdSwapHoriz,
     description: (
       <>
@@ -80,6 +89,7 @@ const FeatureList: FeatureItem[] = [
   },
   {
     title: 'Fully Native, Everywhere',
+    link: '/docs/security-design#desktop-architecture',
     Svg: MdDesktopWindows,
     description: (
         <>
@@ -89,6 +99,7 @@ const FeatureList: FeatureItem[] = [
   },
   {
     title: 'Open Source & Independent',
+    link: '/about',
     Svg: PiCodeBold,
     description: (
       <>
@@ -98,16 +109,16 @@ const FeatureList: FeatureItem[] = [
   },
 ];
 
-function Feature({ title, Svg, description }: FeatureItem) {
+function Feature({ title, link, Svg, description }: FeatureItem) {
     return (
         <div className={clsx('col col--4')}>
-            <div className={styles.featureCard}>
+            <Link to={link} className={styles.featureCard}>
                 <div className={styles.headerRow}>
                     <Svg className={styles.featureSvg} role="img" />
                     <Heading as="h3" className={styles.featureTitle}>{title}</Heading>
                 </div>
                 <p className={styles.featureDescription}>{description}</p>
-            </div>
+            </Link>
         </div>
     );
 }
@@ -120,6 +131,11 @@ export default function HomepageFeatures(): ReactNode {
           {FeatureList.map((props, idx) => (
             <Feature key={idx} {...props} />
           ))}
+        </div>
+        <div className={styles.allFeatures}>
+          <Link to="/docs/features" className={styles.learnMore}>
+            See all features →
+          </Link>
         </div>
       </div>
     </section>

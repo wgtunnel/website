@@ -13,9 +13,26 @@
 }
 
 .featureCard {
+  display: block;
   padding: 1rem;
   background-color: var(--background);
   height: 100%;
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.featureCard:hover,
+.featureCard:focus-visible {
+  color: inherit;
+  text-decoration: none;
+  background-color: var(--surface-elevated);
+}
+
+.featureCard:hover .featureTitle,
+.featureCard:focus-visible .featureTitle {
+  color: var(--primary);
 }
 
 .headerRow {
@@ -43,3 +60,19 @@
 }
 
 
+
+.allFeatures {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.learnMore {
+  display: inline-block;
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.learnMore:hover {
+  text-decoration: underline;
+}
