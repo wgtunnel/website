@@ -20,7 +20,7 @@ Install with the installer, WinGet, or Chocolatey.
 
 ## macOS
 
-Requires macOS 13 (Ventura) or later, on Apple Silicon. Intel Macs aren't supported yet.
+Requires macOS 13 (Ventura) or later, on an Apple Silicon Mac.
 
 - **Background service**: On first launch, macOS asks you to approve WG Tunnel's background service.
   The app links straight to **System Settings → General → Login Items & Extensions**. Remove it

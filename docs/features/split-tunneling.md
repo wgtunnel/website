@@ -34,8 +34,8 @@ apps use this to detect the VPN and see your server's IP address. **Strict split
 It's only available in VPN mode, on Android 10 and later, and only matters when split tunneling leaves
 some apps out.
 
-It's worth turning on for privacy anywhere: an app you've left out of the tunnel, or a tracker inside
-it, can't learn that you use a VPN or which server you connect to. It matters most where VPNs are
+It's worth turning on for privacy anywhere. With it on, an app you've left out of the tunnel, or a
+tracker inside it, can't learn that you use a VPN or which server you connect to. It matters most where VPNs are
 restricted, like Russia, where an app that detects your VPN can refuse to work, and a server address
 it learns can be reported and blocked. On devices with a Russian SIM card, WG Tunnel turns it on
 automatically when a tunnel leaves apps out (unless Private DNS is set to a hostname, see below), and

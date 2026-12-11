@@ -28,8 +28,8 @@ A backup can only be restored on the same or a newer version of the app.
 ## Encrypted Storage <Desktop /> {/* #encrypted-storage */}
 
 Tunnel configs and other sensitive data are encrypted (AES-256-GCM) in WG Tunnel's
-local database. The key is kept in your system's keyring: the Windows Credential Manager, the macOS
-Keychain, or the Secret Service keyring (like GNOME Keyring or KWallet) on Linux.
+local database. The key is kept in your system's keyring, which is the Windows Credential Manager,
+the macOS Keychain, or the Secret Service keyring (like GNOME Keyring or KWallet) on Linux.
 
 If the keyring is locked or not running, WG Tunnel can't unlock your tunnels and asks you to unlock it
 and retry. Your tunnels aren't lost. If the key is gone for good, you can start fresh instead, which

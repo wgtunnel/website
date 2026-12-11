@@ -21,8 +21,9 @@ bringing up the tunnel, routes, and firewall rules, which causes two problems:
 
 ## How WG Tunnel Does It
 
-WG Tunnel defers the endpoint: it brings up the tunnel interface, routes, and firewall rules *first*,
-then resolves the server's address in the background, retrying until it succeeds. So:
+WG Tunnel does it the other way around. It brings up the tunnel interface, routes, and firewall rules
+*first*, then resolves the server's address in the background, retrying until it succeeds. This solves
+both problems:
 
 1. **Protection is immediate.** There's no window where traffic is exposed, and no dependency on DNS
    working.
@@ -45,8 +46,9 @@ connection that bypasses the tunnel, so a tunnel that isn't up yet can't block i
 
 ## Where It Applies
 
-Every tunnel start works this way: manual toggles, [auto-tunneling](/docs/auto-tunneling), and
-[starting on boot](/docs/startup-and-quick-access), on Android and desktop.
+Every tunnel start works this way. That includes manual toggles,
+[auto-tunneling](/docs/auto-tunneling), and [starting on boot](/docs/startup-and-quick-access), on
+Android and desktop.
 
 It's separate from the [kill switch](/docs/kill-switch), which also blocks traffic while no tunnel is
 running. Once a tunnel is up, [Tunnel Recovery](/docs/tunnel-recovery) keeps it connected through

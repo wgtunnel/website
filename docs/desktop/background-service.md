@@ -17,6 +17,32 @@ app itself runs as you, and talks to the daemon over a local connection. See
 | macOS | A background service you approve once in **System Settings** |
 | Linux | The `wgtunnel-daemon` systemd service. On Arch, [enable it yourself](/docs/desktop/platform-notes#linux) after installing |
 
+## Closing the App
+
+Tunnels, the kill switch, and auto-tunneling all run in the daemon, not the app. Closing the window
+hides it to the tray, and choosing **Exit** from the tray quits the app completely. Either way,
+everything keeps running in the background just as you left it, and opening the app again shows it.
+To stop a tunnel, turn it off before you exit.
+
+On desktops without a tray, like some Linux setups, closing the window quits the app, with the same
+result.
+
+## Multiple Accounts
+
+There's one daemon for the whole computer, shared by every account on it. What belongs to each
+account and what's shared:
+
+- **Per account**: tunnels and app settings. Each account's are stored in its own app folder,
+  [encrypted](/docs/security-and-backup#encrypted-storage) with its own keyring, so other accounts
+  can't read them.
+- **Shared**: running tunnels and the kill switch. They apply to the whole computer, so a tunnel one
+  account turns on carries traffic for every account that's signed in, and the kill switch blocks
+  for all of them. Any account that runs the app can control them. When the app opens, it shows the
+  daemon's kill switch state, and sets **Allow LAN traffic** to its own account's choice.
+
+The daemon only keeps a copy of the tunnels that are running, until the next restart, where only
+the system can read it. See [Security Design](/docs/security-design#what-the-daemon-keeps).
+
 ## Status Messages
 
 The app shows a message when something is wrong with the daemon:

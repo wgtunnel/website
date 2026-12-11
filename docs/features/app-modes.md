@@ -41,14 +41,25 @@ Userspace tunnel (gVisor netstack)
 WireGuard server
 ```
 
+### Proxy Credentials
+
+Set **Proxy credentials**, even if the proxy only listens on your own device. Without them, any app
+on the device can find the proxy and use it, sending its own traffic through your tunnel or using it
+to see the address your traffic leaves from. With credentials, only the apps you give them to can
+use it.
+
 ### With AdGuard or a Firewall App
 
 A common setup is to run [AdGuard](https://adguard.com) or another firewall app, and send its traffic
 on through WG Tunnel:
 
 1. In WG Tunnel, set **App mode** to **Local proxy** and turn on your tunnel.
-2. In the other app's outbound proxy settings, add a SOCKS5 proxy with the address and port (and
-   credentials, if you set them) from WG Tunnel's proxy settings.
+2. In the other app's outbound proxy settings, add a SOCKS5 proxy with the address, port, and
+   credentials from WG Tunnel's proxy settings.
+3. In the other app, exclude WG Tunnel so its traffic isn't routed through the other app. In AdGuard,
+   that's **App management → WG Tunnel → Route traffic through AdGuard**, turned off. Otherwise WG
+   Tunnel's own connection to your server gets sent back into the proxy, in a loop, and the tunnel
+   can't connect.
 
 The other app filters your traffic first, then WG Tunnel carries it to your server.
 
@@ -59,7 +70,7 @@ use it, but Local proxy doesn't, which leaves it free for AdGuard or another fir
 
 To share the tunnel with another device on the same network, like a laptop, set the bind address to
 `0.0.0.0` and point that device at this device's IP address and the port. Anyone on that network can
-then use the proxy, so set **Proxy credentials** first.
+then reach the proxy, so [proxy credentials](#proxy-credentials) are a must.
 
 **Allow SOCKS4 clients** accepts SOCKS4 connections on the SOCKS5 proxy, for clients that only support
 SOCKS4, which is common on Windows. SOCKS4 has no passwords, so it's only available when proxy

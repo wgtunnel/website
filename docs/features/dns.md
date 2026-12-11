@@ -5,13 +5,13 @@ slug: /dns
 
 # Split & Encrypted DNS
 
-DNS settings cover two separate things: how WG Tunnel looks up your server's address, and how DNS
-works for traffic going through the tunnel.
+DNS settings cover two separate things. One is how WG Tunnel looks up your server's address, and the
+other is how DNS works for traffic going through the tunnel.
 
 ## Peer Resolution
 
-**Resolution method** decides how your server's hostname (like `my-server.com`) is looked up: system
-DNS, or DoH/DoT to a resolver you choose. It's used when a tunnel starts and whenever the server is
+**Resolution method** decides how your server's hostname (like `my-server.com`) is looked up, with
+either system DNS or DoH/DoT to a resolver you choose. It's used when a tunnel starts and whenever the server is
 looked up again, such as by [Dynamic DNS Recovery](/docs/tunnel-recovery#dynamic-dns-recovery). It
 doesn't affect DNS for your traffic.
 

@@ -37,12 +37,14 @@ avoid it.
 
 ## How do I exclude my local network from the tunnel to access local services and devices?
 
-On Android, when editing a tunnel’s configuration, you can use the [Exclude LAN Networks](/docs/tunnels#exclude-lan-networks) action for each peer. This automatically excludes all private IP address blocks from the tunnel by adding only public IP address blocks to the `AllowedIPs` configuration.
+Add [DisallowedIPs](/docs/tunnels#disallowedips) to the peer with the ranges to keep out, like
+`DisallowedIPs = 192.168.1.0/24` for a typical home network. WG Tunnel works out the `AllowedIPs` that
+cover everything else, so there's no need for an AllowedIPs calculator. It works on every platform,
+and exported configs still work in other WireGuard apps.
 
-On any platform, you can also add [DisallowedIPs](/docs/tunnels#disallowedips) to the peer, like
-`DisallowedIPs = 192.168.1.0/24`, to keep just those ranges out.
-
-> **Tip**: For more precise IP exclusions, use the [AllowedIPs Calculator](https://www.procustodibus.com/blog/2021/03/wireguard-allowedips-calculator/) to generate a custom `AllowedIPs` list.
+On Android, the [Exclude LAN Networks](/docs/tunnels#exclude-lan-networks) action in the tunnel editor
+is a shortcut that keeps every private address range out, by setting `AllowedIPs` to all public
+ranges.
 
 ## Can I switch tunnels based on which app is open?
 
@@ -53,6 +55,12 @@ This is technically possible via automation apps like [Tasker](https://tasker.jo
 Yes, WG Tunnel ships a native desktop client for Windows, macOS (Apple Silicon), and Linux, sharing the
 same tunnel engine as the Android app. See the [Download](/download) page for install options, and
 [Platform Notes](/docs/desktop/platform-notes) for what differs on each platform.
+
+## Why does the desktop background service keep running when I close the app?
+
+Tunnels, the kill switch, and auto-tunneling run in the background service, not the app, so they
+keep working with the app closed, before you log in, and while no tunnel is on. See
+[Why the Daemon Always Runs](/docs/security-design#why-the-daemon-always-runs).
 
 ## Does WG Tunnel support Wayland?
 

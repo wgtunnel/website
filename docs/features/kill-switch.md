@@ -9,7 +9,7 @@ Blocks all traffic outside the tunnel. It's on or off on its own, independent of
 running, so there's no gap while a tunnel starts, recovers, or switches (see
 [Deferred Endpoint Bootstrapping](/docs/deferred-endpoint-bootstrapping)).
 
-The protection is the same on every platform, but it's set up differently: on Android it's the
+The protection is the same on every platform, but it's set up differently. On Android it's the
 **Lockdown** [app mode](/docs/app-modes), and on desktop it's a toggle that works with either app mode.
 
 ## Allow LAN Traffic
@@ -30,6 +30,18 @@ Lockdown settings:
 - **Dual-stack**: Gives Lockdown an IPv6 address, so apps can use IPv6 through the tunnel. Only turn
   this on if your tunnels support both IPv4 and IPv6. When it's off, apps only see IPv4.
 - **Metered tunnel**: see [below](#metered-tunnel).
+
+:::warning
+
+With **Dual-stack** on, a tunnel that only has an IPv4 address (or only IPv6) has no connectivity.
+Turn Dual-stack off before using a single-stack tunnel.
+
+:::
+
+Changing any of these settings while Lockdown is on restarts it to apply the change. For that moment
+Lockdown isn't blocking anything, which is a brief leak window. Change them before you rely on
+Lockdown, or while you're on a network you trust. Android's own "Block connections without VPN"
+closes the window, if you have it on.
 
 For Android's own always-on VPN and kill switch settings, see
 [Startup and Quick Access](/docs/startup-and-quick-access#always-on-vpn).
@@ -57,7 +69,7 @@ Looking up your server's address doesn't go through this chain. It uses a socket
 with whichever [peer resolution](/docs/dns#peer-resolution) method you've set, so a tunnel that isn't
 up yet can't block its own lookup.
 
-### Metered Tunnel
+### Metered Tunnel <Android /> {/* #metered-tunnel */}
 
 Marks the tunnel as metered, so apps treat it like mobile data (for example, pausing large downloads
 and backups). Leave it off to follow your underlying network's metered status. It's in Lockdown

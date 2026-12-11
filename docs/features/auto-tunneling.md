@@ -12,7 +12,7 @@ Android) mobile data.
 
 ## Which Tunnel Is Used
 
-Each network type has a **preferred tunnel**: your
+Each network type has a **preferred tunnel**, which is your
 [default tunnel](/docs/tunnels#wireguard-and-amneziawg) unless you choose another. On Wi-Fi, a
 [mapped tunnel](#trusted-wi-fi-names-tunnel-mapping--bssid-matching) for that network wins over both.
 

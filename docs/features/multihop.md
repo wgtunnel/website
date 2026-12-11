@@ -6,7 +6,7 @@ slug: /multihop
 # Multihop
 
 Multihop sends a tunnel through a second tunnel, so your traffic reaches the internet through two
-servers with layered encryption: one layer for each server. Both hops run on your device, so it
+servers with a layer of encryption for each one. Both hops run on your device, so it
 needs no support from either server, and you can mix WireGuard and AmneziaWG tunnels, servers, and
 providers freely.
 

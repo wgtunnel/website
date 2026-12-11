@@ -89,7 +89,7 @@ const FeatureList: FeatureItem[] = [
   },
   {
     title: 'Fully Native, Everywhere',
-    link: '/docs/security-design#desktop-architecture',
+    link: '/docs/security-design#native-apps',
     Svg: MdDesktopWindows,
     description: (
         <>
