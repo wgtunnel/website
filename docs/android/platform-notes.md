@@ -53,6 +53,13 @@ offers each new nightly build, even when your store app also updates them.
   apksigner verify --print-certs wgtunnel.apk | grep SHA-256
   ```
 
+## GrapheneOS
+
+WG Tunnel works with GrapheneOS's memory tagging (MTE) turned on, so there's no need to turn on
+exploit protection compatibility mode for it. Older versions crashed with memory tagging on, because
+of a bug in the Go runtime that the tunnel engine is built with. Go fixed it, and WG Tunnel has
+shipped with the fix since version 5.6.0.
+
 ## Android TV
 
 WG Tunnel runs on Android TV and Google TV, with full remote control navigation. A few things work
