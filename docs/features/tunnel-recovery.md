@@ -37,8 +37,9 @@ server's hostname again to check whether its address has changed.
 
 That lookup can't go through the tunnel, since the tunnel can't reach the server. So WG Tunnel sends
 this one lookup around the tunnel, over your regular network, even when the kill switch is on. The
-rest of your traffic stays in the tunnel. It uses your [peer resolution](/docs/dns#peer-resolution)
-method. With DoH or DoT, the lookup is encrypted. With system DNS, your network's DNS server sees the
+rest of your traffic stays in the tunnel. It works the same way as the lookup when a tunnel starts,
+see [How Lookups Bypass the Tunnel](/docs/deferred-endpoint-bootstrapping#how-lookups-bypass-the-tunnel)
+for each platform. It uses your [peer resolution](/docs/dns#peer-resolution) method. With DoH or DoT, the lookup is encrypted. With system DNS, your network's DNS server sees the
 server's hostname.
 
 If the address has changed, WG Tunnel points the tunnel at the new one in place, without restarting

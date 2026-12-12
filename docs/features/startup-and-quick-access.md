@@ -20,11 +20,83 @@ There are two **Start on boot** settings:
 
 ### Always-On VPN
 
-**Allow Always-On VPN** lets Android itself start WG Tunnel, once you've set WG Tunnel as the
-Always-on VPN in Android's VPN settings. It starts auto-tunneling if that's on, and your default
-tunnel otherwise. With that set, Start on boot isn't needed.
-**Native kill switch** opens those same Android VPN settings, where "Block connections without VPN"
-lives. For WG Tunnel's own kill switch, see [Lockdown](/docs/kill-switch#android-lockdown).
+Android's Always-on VPN lets Android itself start WG Tunnel: at boot, after an app update, and when
+it brings the VPN back after WG Tunnel was stopped. With it set up, Start on boot isn't needed.
+
+It takes two settings, one in each place:
+
+1. In WG Tunnel, **Settings → Android Integrations → Allow Always-On VPN** must be on. Without it,
+   WG Tunnel ignores Android's start request and nothing starts.
+2. In Android's VPN settings, set WG Tunnel as the **Always-on VPN**. **Native kill switch**, on the
+   same Android Integrations screen, opens those settings. "Block connections without VPN" also lives
+   there.
+
+:::important
+
+**Allow Always-On VPN** is on for new installs since 5.10.0, but stays **off** if you upgraded from an
+older version. If Android's Always-on VPN doesn't seem to start anything, check this setting first.
+
+:::
+
+#### What Starts
+
+When Android starts WG Tunnel through Always-on VPN, WG Tunnel decides what to run, in this order:
+
+1. **Lockdown** comes up first if it's your [app mode](/docs/app-modes), whenever WG Tunnel starts,
+   even if Allow Always-On VPN is off. Traffic is blocked before any tunnel decision is made. For WG
+   Tunnel's own kill switch, see [Lockdown](/docs/kill-switch#android-lockdown).
+2. If **Allow Always-On VPN** is off, nothing else happens.
+3. If **auto-tunneling** is on, its service starts and decides which tunnel runs, or none (on a
+   trusted Wi-Fi network, for example). Always-on never overrides it, and never turns
+   auto-tunneling on if it's off.
+4. Otherwise your **default tunnel** starts, but only if no tunnel is already running. Always-on
+   never replaces a tunnel you started.
+
+The tunnel starts in your current [app mode](/docs/app-modes): VPN, Lockdown, or Local proxy.
+
+#### Turning Tunnels Off
+
+Turning a tunnel off yourself still works, and Always-on doesn't turn it back on until the next time
+Android starts WG Tunnel. With Lockdown, traffic stays blocked until a tunnel is up again. Without
+it, the VPN closes, and if "Block connections without VPN" is on, Android blocks traffic until a
+tunnel is on again.
+
+If you pick another VPN app or turn off Always-on VPN in Android's settings, Android revokes WG
+Tunnel's VPN. WG Tunnel then stops its tunnels and Lockdown, and doesn't bring them back on its own
+until you start a tunnel again or WG Tunnel restarts.
+
+#### Local Proxy Mode
+
+Always-on VPN still starts WG Tunnel in Local proxy mode, so auto-tunneling or your default tunnel
+comes up as a proxy, as described above. But a proxy doesn't create a VPN connection, so Android
+never sees WG Tunnel as connected:
+
+- With "Block connections without VPN" on, Android blocks **all** traffic, including the proxy's.
+  Leave it off in Local proxy mode.
+- Android shows no VPN icon or VPN status for the proxy.
+
+To have Android block traffic when the tunnel is down, use VPN mode, or Lockdown, which blocks
+traffic itself.
+
+### After Updates and Background Restarts
+
+WG Tunnel puts things back the way they were, without Always-on VPN or Start on boot:
+
+- **After an app update**, Android restarts WG Tunnel and it restores what was running.
+- **If Android stops WG Tunnel in the background**, for example to free memory, Android restarts its
+  service shortly after and WG Tunnel restores what was running. This works in every app mode.
+
+In both cases:
+
+1. **Lockdown** comes back first if it's your app mode.
+2. If **auto-tunneling** is on, it resumes and picks the tunnel.
+3. Otherwise the tunnels that were running come back. Tunnels you turned off stay off.
+
+If Android revoked WG Tunnel's VPN (another VPN app took over, for example), the tunnels that were
+running aren't brought back.
+
+Some phone makers stop background apps aggressively and don't let Android restart them. If tunnels
+don't come back, exclude WG Tunnel from battery optimization.
 
 ### Home Screen Widget
 
