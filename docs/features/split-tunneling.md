@@ -15,8 +15,9 @@ and a tunnel uses only one of them at a time:
 | **Bypass** | `ExcludedApplications` | The apps you select skip the tunnel. Everything else uses it. |
 
 You can't tunnel some apps and bypass others in the same tunnel, since Android only lets a VPN have
-one list or the other. The app uses plainer names, but configs use the standard key names, so they
-work in other WireGuard apps that support them.
+one list or the other. In the app you pick apps by name, and the config saves their package names
+(like `org.mozilla.firefox`) under the config keys. Other WireGuard apps that support the keys can use the
+same config.
 
 **Bypass** is the usual fix for apps that don't work over a VPN, such as Android Auto, Chromecast, or
 RCS messaging. Apps that connect to devices on your local network, like LocalSend or KDE Connect, can
@@ -29,15 +30,17 @@ any platform, use [DisallowedIPs](/docs/tunnels#disallowedips) instead.
 ## Strict Split Tunneling
 
 Android lets any app deliberately send traffic over the VPN network, even an app you excluded. Some
-apps use this to detect the VPN and see your server's IP address. **Strict split tunneling** (under
-**Advanced** settings) drops tunnel traffic from apps that aren't allowed to use it, so they can't.
+apps use this to learn your server's IP address. **Strict split tunneling** (under **Advanced**
+settings) drops tunnel traffic from apps that aren't allowed to use it, so they can't.
+
+It doesn't hide that a VPN is running. Android tells every app when a VPN is active, and any app can
+still see that, excluded or not.
 It's only available in VPN mode, on Android 10 and later, and only matters when split tunneling leaves
 some apps out.
 
 It's worth turning on for privacy anywhere. With it on, an app you've left out of the tunnel, or a
-tracker inside it, can't learn that you use a VPN or which server you connect to. It matters most where VPNs are
-restricted, like Russia, where an app that detects your VPN can refuse to work, and a server address
-it learns can be reported and blocked. On devices with a Russian SIM card, WG Tunnel turns it on
+tracker inside it, can't find out which server you connect to. It matters most where VPNs are
+restricted, like Russia, where a server address an app learns can be reported and blocked. On devices with a Russian SIM card, WG Tunnel turns it on
 automatically when a tunnel leaves apps out (unless Private DNS is set to a hostname, see below), and
 with a Russian language setting it suggests it.
 
@@ -47,9 +50,10 @@ Limitations while it's on:
   so everything else, like ping, is dropped.
 - **Traffic whose app can't be identified is dropped**, such as some IPv6 packets with extension
   headers or fragments, and a one-off UDP packet from an app that closes its connection right away.
-- **Android's Private DNS doesn't work** when it's set to a provider hostname, since its lookups
-  come from the system rather than an app. Turn Private DNS off, or use WG Tunnel's
-  [encrypted DNS](/docs/dns#tunnel-dns) instead.
+- **Android's Private DNS breaks** if it's set to a hostname (**Private DNS provider hostname**).
+  Android sends those lookups itself rather than on behalf of an app, so strict split tunneling drops
+  them and websites stop loading. Set Private DNS to **Off** or **Automatic**, and use WG Tunnel's
+  [encrypted DNS](/docs/dns#tunnel-dns) if you want encrypted lookups.
 - **New connections can start a little slower**, since each one waits while Android looks up which
   app it belongs to.
 
@@ -58,8 +62,9 @@ Apps you allow in the tunnel work normally otherwise. Running tunnels reconnect 
 ## Apply to Every Tunnel
 
 **App split tunneling for all tunnels** (under **Advanced** settings) uses one included or excluded
-app list for every tunnel. While it's on, it replaces each tunnel's own lists, even an empty global
-list. A tunnel's own lists come back when you turn it off.
+app list for every tunnel. While it's on, that list is used in place of each tunnel's own lists when
+the tunnel runs, even if the global list is empty. Saved configs aren't changed, so a tunnel's own
+lists come back when you turn it off.
 
 ## Config Fields
 

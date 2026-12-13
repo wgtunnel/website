@@ -67,13 +67,25 @@ The app runs as you without privileges, so it can't do any of this itself, and k
 running means you're never asked for administrator permission just to turn a tunnel on. While idle,
 it only waits for network changes and requests from the app.
 
-To stop it for good, see
+If you'd still rather stop it while you're not using WG Tunnel, turn off your tunnels and the kill
+switch first, since a kill switch left on keeps blocking traffic with the service stopped. Then:
+
+- <Windows /> Run `net stop wgtunnel-daemon` as administrator, or stop **WG Tunnel Daemon** in the
+  Services app.
+- <Linux /> Run `sudo systemctl stop wgtunnel-daemon`. Add `sudo systemctl disable wgtunnel-daemon`
+  to keep it from starting at boot.
+- <MacOS /> Turn off WG Tunnel in **System Settings → General → Login Items & Extensions**.
+
+Start it again the same way when you want to use WG Tunnel. Until then, the app shows that the daemon
+isn't running, and tunnels, the kill switch, and auto-tunneling don't work. To remove the service
+completely, see
 [Removing the Background Service](/docs/desktop/background-service#removing-the-background-service).
 
 ### How the App Talks to the Daemon
 
-The daemon is only reachable through a local socket file. It never opens a network port, so nothing
-outside your computer can reach it.
+The daemon is only reachable through a local socket file (a Unix domain socket, which Windows also
+supports since Windows 10 version 1803). It never opens a network port, so nothing outside your
+computer can reach it.
 
 Every command is signed, so a program can't control your tunnels just by connecting to the socket:
 

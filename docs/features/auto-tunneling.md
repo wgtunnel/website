@@ -19,8 +19,12 @@ Each network type has a **preferred tunnel**, which is your
 ## Manual Override
 
 If you turn a tunnel on or off by hand while auto-tunneling is running, auto-tunneling leaves your
-choice alone until the network changes (a different Wi-Fi network, moving to Ethernet, and so on),
-then resumes as normal.
+choice alone until you connect to a different network (another Wi-Fi network, moving to Ethernet or
+mobile data, and so on), then resumes as normal.
+
+Briefly losing the connection doesn't count. If the Wi-Fi drops or your computer sleeps, and you
+reconnect to the same network, your choice still holds. If you use BSSIDs in your trusted networks or
+tunnel rules, moving to a different access point counts as a different network.
 
 ## More Options
 
@@ -32,8 +36,8 @@ then resumes as normal.
   your mobile data rules instead of that Wi-Fi's. Turn it off if a Wi-Fi network works fine but
   Android still flags it.
 - **Wi-Fi stop delay** <Android />: 10 seconds by default. Only stops tunnels on a trusted Wi-Fi network
-  after it has stayed connected this long, so Wi-Fi that keeps dropping doesn't turn the tunnel off
-  and on.
+  after it has stayed connected this long, so Wi-Fi that keeps dropping, like at the edge of your
+  network's range, doesn't turn the tunnel off and on.
 - **Delay switching on Android Auto** <Android />: Waits 30 seconds before reacting while Android Auto is
   connected, since some cars turn their Wi-Fi on and off repeatedly.
 - **Start on boot**: see [Startup and Quick Access](/docs/startup-and-quick-access).
@@ -80,4 +84,34 @@ Supported wildcards:
 - `?`: Matches any single character.
     - Example: Trust "Home" followed by one character: `Home?`
 
-Combine wildcards for advanced rules, like trusting all networks except specific blacklisted ones.
+Combine them for advanced rules. For example, to trust every Wi-Fi network except public ones, add
+these to your trusted names:
+
+```text
+*
+!Guest Wi-Fi
+!Starbucks*
+```
+
+`*` trusts everything, and the `!` entries take those networks back out, so tunnels stay on there. A
+`!` entry only removes networks, so a list with nothing but `!` entries trusts nothing.
+
+Wildcards only work with **Use rule wildcards** turned on. Without it, every entry has to match the
+name or BSSID exactly.
+
+## Which Tunnel Starts
+
+On Wi-Fi that isn't trusted, auto-tunneling picks the most specific rule, checking in this order:
+
+1. A tunnel mapped to this access point's exact BSSID.
+2. A tunnel mapped to this network's exact name.
+3. A tunnel whose BSSID wildcard matches.
+4. A tunnel whose name wildcard matches.
+5. Your default tunnel, or the first tunnel if you haven't set a default.
+
+When more than one tunnel matches a wildcard, the one with the longest matching pattern wins, since a
+longer pattern is usually more specific (`Office-5G*` beats `Office*`). A tunnel whose `!` entry matches
+the network is skipped. If tunnels still tie, the one higher in your tunnel list wins.
+
+On Ethernet and mobile data, the tunnel set for that network type starts, or your default tunnel if
+none is set.

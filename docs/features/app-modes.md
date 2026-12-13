@@ -5,13 +5,13 @@ slug: /app-modes
 
 # App Modes
 
-**App mode** in Settings decides how WG Tunnel carries your traffic:
+Choose how WG Tunnel runs your tunnels under **App mode** in Settings:
 
 - **VPN**: A standard system-wide VPN. All traffic (or, on Android, the apps you choose with
   [split tunneling](/docs/split-tunneling)) goes through the tunnel.
 - **Local proxy**: Runs the tunnel behind a proxy on your own device, so only apps you point at it use
-  the tunnel. Useful for routing a browser, AdGuard, or other firewall apps through WG Tunnel. See
-  [below](#proxy).
+  the tunnel. Useful for routing a browser, AdGuard, or other firewall apps through WG Tunnel, or for
+  sharing the tunnel with other devices on your network. See [below](#proxy).
 - **Lockdown** <Android />: Android's form of the [kill switch](/docs/kill-switch#android-lockdown).
   Traffic is blocked outside the tunnel at all times, even with no tunnel running.
 
@@ -53,10 +53,14 @@ use it.
 A common setup is to run [AdGuard](https://adguard.com) or another firewall app, and send its traffic
 on through WG Tunnel:
 
-1. In WG Tunnel, set **App mode** to **Local proxy** and turn on your tunnel.
-2. In the other app's outbound proxy settings, add a SOCKS5 proxy with the address, port, and
-   credentials from WG Tunnel's proxy settings.
-3. In the other app, exclude WG Tunnel so its traffic isn't routed through the other app. In AdGuard,
+1. In WG Tunnel, set **App mode** to **Local proxy**.
+2. Tap **App mode** again to open **Proxy settings**. Make sure the SOCKS5 proxy is on (it is by
+   default), note its bind address (`127.0.0.1:25344` unless you change it), and set
+   [proxy credentials](#proxy-credentials).
+3. Turn on your tunnel.
+4. In the other app's outbound proxy settings, add a SOCKS5 proxy with the same address, port, and
+   credentials.
+5. In the other app, exclude WG Tunnel so its traffic isn't routed through the other app. In AdGuard,
    that's **App management → WG Tunnel → Route traffic through AdGuard**, turned off. Otherwise WG
    Tunnel's own connection to your server gets sent back into the proxy, in a loop, and the tunnel
    can't connect.

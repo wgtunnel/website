@@ -82,14 +82,14 @@ connects without this step.
 
 ### How Lookups Bypass the Tunnel
 
-While the tunnel starts, its routes and the kill switch already capture traffic, so the server lookup
+While the server is being looked up, the routes and kill switch already capture traffic, so the lookup
 has to go around both. Each platform does this a little differently. Only WG Tunnel's own lookups get
 this exception, so other apps can't use it to slip past the tunnel.
 
 - <Android /> How the lookup gets out depends on the
   [resolution method](/docs/dns#how-lookups-work):
-  - **System DNS**: the lookup is sent with Android's resolver for your current network (Wi-Fi or
-    mobile data), not the VPN network.
+  - **System DNS**: the lookup is sent with Android's resolver for your active network, not the VPN
+    network.
   - **Custom DoH, DoT, or plain resolver**: WG Tunnel opens its own socket and marks it with Android's
     VPN protection (`VpnService.protect`), which only the VPN app can do, so the socket skips the VPN.
     In Local proxy mode without Lockdown, there's no VPN to skip, so it's a regular socket.

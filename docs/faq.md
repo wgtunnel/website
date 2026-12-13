@@ -56,11 +56,12 @@ Yes, WG Tunnel ships a native desktop client for Windows, macOS (Apple Silicon),
 same tunnel engine as the Android app. See the [Download](/download) page for install options, and
 [Platform Notes](/docs/desktop/platform-notes) for what differs on each platform.
 
-## Why does the desktop background service keep running when I close the app?
+## Why does the desktop background service keep running when the app is closed and I'm not using it?
 
-Tunnels, the kill switch, and auto-tunneling run in the background service, not the app, so they
-keep working with the app closed, before you log in, and while no tunnel is on. See
-[Why the Daemon Always Runs](/docs/security-design#why-the-daemon-always-runs).
+The background service (the daemon) is what runs your tunnels, the kill switch, and auto-tunneling,
+so it keeps watching even with the app closed and no tunnel on. See
+[Why the Daemon Always Runs](/docs/security-design#why-the-daemon-always-runs) for why, and how to
+stop it while you're not using WG Tunnel.
 
 ## Does WG Tunnel support Wayland?
 

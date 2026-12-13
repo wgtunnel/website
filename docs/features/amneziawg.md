@@ -33,8 +33,8 @@ in its README.
 
 ## Quick Actions
 
-Good values vary by server and network. For a tested starting point, use these actions from the config
-editor's menu (in the Interface section on Android):
+Good values vary by server and network. For a tested starting point, use these actions while editing
+a tunnel. On Android they're in the Interface section's menu, and on desktop in the editor's top bar.
 
 - **Enable Amnezia Compatibility**: Fills in junk-packet values that still work against a standard WireGuard server (Jc=6, Jmin=10, Jmax=50, S1-S4=0, H1-H4=1-4). This gives basic DPI protection against filters that fingerprint the WireGuard handshake. Choose **Remove Amnezia Compatibility** to undo it.
 - **Mimic protocols**: Sets the I1 and I2 packets so the start of each connection looks like QUIC, DNS, SIP, or STUN traffic. Also works with standard WireGuard servers.
@@ -55,5 +55,6 @@ A few things specific to WG Tunnel:
   uses the [Amnezia Compatibility](#quick-actions) values when the tunnel starts, without changing
   your config.
 - **Same values everywhere**: [Amnezia for all tunnels](/docs/tunnels#apply-to-all-tunnels) applies one
-  set of Amnezia values to every tunnel. While it's on, it replaces every Amnezia key in each tunnel's
-  config, including ones the tunnel sets itself. A tunnel's own values come back when you turn it off.
+  set of Amnezia values to every tunnel. While it's on, those values are used in place of each
+  tunnel's Amnezia keys when the tunnel runs, including ones the tunnel sets itself. Saved configs
+  aren't changed, so a tunnel's own values come back when you turn it off.

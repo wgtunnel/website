@@ -18,10 +18,14 @@ There are two **Start on boot** settings:
 - On the **Auto-tunneling** screen, it starts auto-tunneling on boot if it was on. This takes
   priority, and auto-tunneling decides which tunnel to use.
 
+This is especially useful on Android TV, which doesn't have Android's
+[Always-on VPN](#always-on-vpn) setting, so these are the way to get a tunnel running automatically
+after a reboot.
+
 ### Always-On VPN
 
-Android's Always-on VPN lets Android itself start WG Tunnel: at boot, after an app update, and when
-it brings the VPN back after WG Tunnel was stopped. With it set up, Start on boot isn't needed.
+Android's Always-on VPN lets Android itself start WG Tunnel at boot, after an app update, and whenever
+WG Tunnel was stopped and Android brings the VPN back. With it set up, Start on boot isn't needed.
 
 It takes two settings, one in each place:
 
@@ -61,9 +65,11 @@ Android starts WG Tunnel. With Lockdown, traffic stays blocked until a tunnel is
 it, the VPN closes, and if "Block connections without VPN" is on, Android blocks traffic until a
 tunnel is on again.
 
+:::note
 If you pick another VPN app or turn off Always-on VPN in Android's settings, Android revokes WG
 Tunnel's VPN. WG Tunnel then stops its tunnels and Lockdown, and doesn't bring them back on its own
 until you start a tunnel again or WG Tunnel restarts.
+:::
 
 #### Local Proxy Mode
 
@@ -75,8 +81,8 @@ never sees WG Tunnel as connected:
   Leave it off in Local proxy mode.
 - Android shows no VPN icon or VPN status for the proxy.
 
-To have Android block traffic when the tunnel is down, use VPN mode, or Lockdown, which blocks
-traffic itself.
+To block traffic when the tunnel is down, use VPN mode with Android's "Block connections without
+VPN" setting on, or use [Lockdown](/docs/kill-switch#android-lockdown), which blocks traffic itself.
 
 ### After Updates and Background Restarts
 
@@ -92,30 +98,41 @@ In both cases:
 2. If **auto-tunneling** is on, it resumes and picks the tunnel.
 3. Otherwise the tunnels that were running come back. Tunnels you turned off stay off.
 
-If Android revoked WG Tunnel's VPN (another VPN app took over, for example), the tunnels that were
-running aren't brought back.
+The one exception is when Android revoked WG Tunnel's VPN, for example because another VPN app took
+over. Then the tunnels that were running aren't brought back (see
+[Turning Tunnels Off](#turning-tunnels-off)).
 
+:::tip
 Some phone makers stop background apps aggressively and don't let Android restart them. If tunnels
 don't come back, exclude WG Tunnel from battery optimization.
+:::
 
 ### Home Screen Widget
 
-Connect and disconnect tunnels from your home screen. Resize the widget to show your full tunnel list.
+Connect and disconnect tunnels from your home screen. Resize the widget to show your full tunnel list
+and control each tunnel on its own.
 
 ### Quick Settings Tiles
 
 Two tiles for the notification shade:
 
-- **Tunnel control**: turns the active tunnel off, or your last used tunnel (or the default) on.
+- **Tunnel control**: turns the running tunnels off, or your last used tunnels on.
 - **Auto-tunnel**: starts or stops auto-tunneling.
 
 ### App Shortcuts
 
 Long-press the app icon for **VPN on**, **VPN off**, **Start auto-tunnel**, and **Stop auto-tunnel**.
-Turn them on with **App shortcuts** in **Android Integrations**.
+Turn them on with **App shortcuts** in **Android Integrations**. **VPN on** does nothing if a tunnel
+is already running.
 
-If [app lock](/docs/security-and-backup#app-lock) is on, the widget, tiles, and shortcuts ask for your
-PIN first.
+### How These Controls Work
+
+The widget, tiles, and shortcuts pick a tunnel the same way. If any tunnels are running, turning off
+stops all of them. When nothing is running, turning on starts the tunnels you used last, or your
+[default tunnel](/docs/tunnels#wireguard-and-amneziawg) if you haven't used one yet.
+
+If [app lock](/docs/security-and-backup#app-lock) is on, the widget, tiles, shortcuts, and
+notification buttons ask for your PIN first.
 
 For control from automation apps like Tasker, see
 [Remote Control](/docs/android/integrations#remote-app-control-with-intents).
@@ -138,5 +155,6 @@ To block traffic before you even log in, use the kill switch's
 ### System Tray
 
 WG Tunnel runs in the system tray, with an icon that shows whether a tunnel is connected. Closing the
-window keeps it running there. Use **Minimize to Tray** to hide the window, and **Exit** to quit the
-app. Tunnels keep running after you exit, since the WG Tunnel service manages them.
+app window keeps the app running there. Use **Minimize to Tray** to hide the window, and **Exit** to quit the
+app. Tunnels keep running even after you exit the app from the tray, since they're run by the WG
+Tunnel service, which keeps running in the background at all times.

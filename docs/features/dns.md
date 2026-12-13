@@ -22,7 +22,7 @@ blocked.
 
 With **System DNS**:
 
-- <Android /> The lookup uses Android's resolver on your current network (Wi-Fi or mobile data), not
+- <Android /> The lookup uses Android's resolver on your active network, not
   the VPN. Android's Private DNS applies to it, if it's on.
 - <Desktop /> WG Tunnel sends a plain DNS query itself, straight to your network's DNS servers, so
   your `hosts` file and the system's DNS cache aren't used. See below for how it picks the servers.
@@ -58,19 +58,27 @@ With a **custom resolver** (DoH, DoT, or plain):
 
 ### When Each Name Is Resolved
 
-Everything is resolved while the tunnel starts, before the handshake, as part of
-[Deferred Endpoint Bootstrapping](/docs/deferred-endpoint-bootstrapping):
+Everything is resolved before the tunnel itself starts. Until then, the tunnel's interface, routes,
+and firewall rules are already in place and hold back the traffic it covers, and the tunnel only
+starts once every name is resolved (see
+[Deferred Endpoint Bootstrapping](/docs/deferred-endpoint-bootstrapping)). In order:
 
-- **Peer endpoints**: each hostname `Endpoint`, with your resolution method. IP addresses are used
-  as-is.
-- **The Tunnel DNS resolver**: if [Tunnel DNS](#tunnel-dns) uses a resolver given as a hostname (a
-  DoH URL or DoT hostname), it's resolved here too, with the same resolution method. This happens
-  outside the tunnel, since the tunnel isn't up yet. IPv6 addresses for it are only used if the tunnel
-  has an IPv6 address. Resolvers given as IP addresses, and the **System DNS only** mode, skip this step.
+1. **Wait for a network.** Nothing is looked up until the device has a connection.
+2. **Peer endpoints**: each `Endpoint` given as a hostname is looked up with your resolution method.
+   With a custom resolver given as a hostname, the resolver's own address is looked up first (see
+   [above](#how-lookups-work)). Endpoints given as IP addresses are used as-is.
+3. **The Tunnel DNS resolver**: if [Tunnel DNS](#tunnel-dns) uses a resolver given as a hostname (a
+   DoH URL or DoT hostname), it's looked up next, with the same resolution method. This happens
+   outside the tunnel, since the tunnel isn't up yet. IPv6 addresses for it are only used if the
+   tunnel has an IPv6 address. Resolvers given as IP addresses, and the **System DNS only** mode, skip
+   this step.
+4. **Retry what's missing.** Anything that didn't resolve is tried again, with a growing delay, until
+   everything has an address. Then the tunnel starts.
 
-Once the tunnel is up, Tunnel DNS queries go to those addresses through the tunnel. Peer
-endpoints are looked up again later only for
-[Dynamic DNS Recovery](/docs/tunnel-recovery#dynamic-dns-recovery), with the same method.
+Once the tunnel is up, Tunnel DNS queries are sent through the tunnel to the resolver's addresses
+from step 3 (or straight to the resolver, if it was given as an IP address). Peer endpoints are looked
+up again later only for [Dynamic DNS Recovery](/docs/tunnel-recovery#dynamic-dns-recovery), with the
+same method.
 
 ### IP4P Endpoints
 
@@ -99,9 +107,9 @@ put the credentials in the URL, like `https://user:pass@dns.example.com/dns-quer
 
 ### DNS Servers for All Tunnels
 
-Uses one list of DNS servers for every tunnel. While it's on, it replaces the `DNS` line in each
-tunnel's config, including servers a tunnel sets itself. A tunnel's own servers come back when you
-turn it off. See [Apply to All Tunnels](/docs/tunnels#apply-to-all-tunnels).
+Uses one list of DNS servers for every tunnel. While it's on, that list is used in place of each
+tunnel's `DNS` line when the tunnel runs, including servers a tunnel sets itself. Saved configs aren't
+changed, so a tunnel's own servers come back when you turn it off. See [Apply to All Tunnels](/docs/tunnels#apply-to-all-tunnels).
 
 ### Domain Suffixes / Route Suffixes Via {/* #domain-suffixes--split-suffix-target */}
 
@@ -149,9 +157,10 @@ rather than going out your regular connection.
 In Lockdown with Tunnel DNS mode **Default**, the built-in resolver sends plain DNS to the servers in your
 tunnel's `DNS` line, so a tunnel there needs at least one DNS server.
 
-DNS over TCP to the placeholder address isn't answered. Instead, large answers are trimmed to fit a
-single packet, keeping the records that were asked for. In the rare case one still doesn't fit, it's
-marked as truncated, and a client that retries over TCP gets no answer.
+The built-in resolver only answers regular DNS over UDP, not DNS over TCP. Normally, when an answer is
+too big for one UDP packet, the app asks again over TCP. Since that wouldn't get an answer here, WG
+Tunnel shrinks large answers to fit in one packet instead, dropping extra records but keeping the ones
+the app asked for. In the rare case an answer still doesn't fit, that lookup fails.
 
 ### Transit DNS Requests {/* #transit-dns-policy */}
 

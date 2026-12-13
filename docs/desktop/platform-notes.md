@@ -15,13 +15,20 @@ Tunnel data is [encrypted at rest](/docs/security-and-backup#encrypted-storage).
 
 ## Windows
 
-The daemon runs as a Windows service, and the kill switch uses Windows Filtering Platform rules.
-Install with the installer, WinGet, or Chocolatey.
+Requires Windows 10 version 1803 (build 17134) or later, or Windows 11.
+
+- **Architectures**: x64.
+- **Service**: Installing WG Tunnel sets up the daemon as a Windows service, **WG Tunnel Daemon**,
+  and starts it right away. It starts automatically with Windows, and Windows restarts it if it ever
+  stops unexpectedly.
+- **Kill switch**: Uses Windows Filtering Platform rules (see
+  [How It Works](/docs/kill-switch#how-it-works)).
 
 ## macOS
 
-Requires macOS 13 (Ventura) or later, on an Apple Silicon Mac.
+Requires macOS 13 (Ventura) or later.
 
+- **Architectures**: Apple Silicon (arm64). Intel Macs aren't supported.
 - **Background service**: On first launch, macOS asks you to approve WG Tunnel's background service.
   The app links straight to **System Settings → General → Login Items & Extensions**. Remove it
   [before uninstalling](/docs/desktop/background-service#removing-the-background-service).
@@ -29,7 +36,8 @@ Requires macOS 13 (Ventura) or later, on an Apple Silicon Mac.
   permission. [Auto-tunneling](/docs/auto-tunneling) Wi-Fi rules need it. WG Tunnel never tracks your
   location.
 - **Virtual machines**: VMs using NAT (shared) networking, like UTM or Parallels, go through the
-  tunnel, and the kill switch doesn't block them.
+  tunnel. The kill switch lets their traffic into the tunnel, but blocks it from going out your
+  regular connection, so with no tunnel up, VMs are blocked too.
 
 ## Linux
 
@@ -43,7 +51,10 @@ Requires macOS 13 (Ventura) or later, on an Apple Silicon Mac.
   sudo systemctl enable --now wgtunnel-daemon.service
   ```
 
-  On other init systems it installs, but you need to set it up to run at boot yourself.
-- **Keyring**: Tunnel data is encrypted with a key from your Secret Service keyring (like GNOME
-  Keyring or KWallet), which must be running and unlocked.
-- **No bundled JDK**: The app ships as a native image.
+  Distributions without `systemd`, like those using OpenRC or runit, are supported too, but the
+  package doesn't set up the service for them. You'll need to set up the daemon to start at boot with
+  your init system.
+- **Keyring**: Tunnel data is encrypted with a key kept in your Secret Service keyring (like GNOME
+  Keyring or KWallet), if one is running and unlocked. Without a keyring, the key is saved in a file
+  under `~/.local/share/wgtunnel/` that only your user account can read. A keyring is recommended,
+  but not required.

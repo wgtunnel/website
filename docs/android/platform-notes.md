@@ -6,7 +6,8 @@ slug: /android/platform-notes
 # Platform Notes
 
 Most of the Android app's features are covered in [Features](/docs/features). This page covers the
-app's builds, where to get them, and how to verify them.
+app's builds, how they differ, where to get them, and how to verify them, plus notes for GrapheneOS
+and Android TV.
 
 ## App Flavors
 

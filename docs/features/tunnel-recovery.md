@@ -15,8 +15,8 @@ recovers. For how a tunnel starts, see
 Recovers from handshake failures or network changes by bouncing the connection alone, without ever
 tearing down the tunnel interface or the kill switch. Traffic stays locked down the entire time.
 
-Many VPN apps recover by restarting the whole tunnel instead, which creates a **leak window**. While
-the tunnel is down, your traffic goes out over your regular network, unencrypted by the VPN and with
+Many VPN apps recover by tearing down the whole tunnel, interface and routes included, and setting it
+up again, which creates a **leak window**. While the interface is gone, your traffic goes out over your regular network, unencrypted by the VPN and with
 your real IP address. Every recovery, like on each network switch, opens it again. Only a separate
 kill switch or the system's own VPN lockdown closes it. WG Tunnel's recovery never opens that window
 in the first place.
@@ -42,10 +42,15 @@ see [How Lookups Bypass the Tunnel](/docs/deferred-endpoint-bootstrapping#how-lo
 for each platform. It uses your [peer resolution](/docs/dns#peer-resolution) method. With DoH or DoT, the lookup is encrypted. With system DNS, your network's DNS server sees the
 server's hostname.
 
-If the address has changed, WG Tunnel points the tunnel at the new one in place, without restarting
-the tunnel, so the kill switch stays up and nothing leaks.
+If the address has changed, WG Tunnel updates the peer's endpoint to the new address in place. The
+tunnel stays up the whole time, so nothing leaks, and it reconnects quickly since only the peer is
+updated instead of restarting the whole tunnel.
 
 ## IPv6 Fallback and Restore
+
+These settings choose which of the server's addresses (the peer endpoint) WG Tunnel connects to, IPv4
+or IPv6. They don't affect traffic inside the tunnel: which addresses get routed through it still
+comes from the tunnel's `Address` and `AllowedIPs`, whichever endpoint address is in use.
 
 Two per-tunnel settings:
 

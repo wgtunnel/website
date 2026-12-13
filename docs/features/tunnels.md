@@ -92,7 +92,10 @@ MaxHandshakeAttempts = 16-20
 # IncludedApplications = org.mozilla.firefox, org.telegram.messenger
 ExcludedApplications = com.google.android.projection.gearhead, com.google.android.apps.chromecast.app
 # Rooted Android or desktop only (optional)
+PreUp = echo "Tunnel starting" >> /tmp/wg.log
 PostUp = echo "Tunnel up" >> /tmp/wg.log
+PreDown = echo "Tunnel stopping" >> /tmp/wg.log
+PostDown = echo "Tunnel down" >> /tmp/wg.log
 
 [Peer]
 PublicKey = fE4xN3zK9pL8mWqT2rYvJ5uX6cD1bA0hG7iZkQ9oP2w=
@@ -114,13 +117,16 @@ A few things to know:
   is ignored.
 - **`PersistentKeepalive`** takes seconds, or a range like `25-40`. With a range, a new random interval
   is picked each time, so the keepalives don't arrive at a fixed rhythm that DPI could fingerprint.
-  Other WireGuard apps only accept a single number, so use one if you'll share the config.
+  Other WireGuard apps don't support ranges, so stick to a single number if you'll use the config
+  in another app.
 - **`Endpoint` port 0** is allowed, for [IP4P](/docs/dns#ip4p-endpoints) servers.
-- **MTU** must be between 576 and 9000. Leave it out and WG Tunnel picks one, like the official
-  WireGuard apps: 1280 on Android. On desktop it's your network's MTU minus 80, between 576 and 1420
-  (at least 1280 for a tunnel with an IPv6 address), and follows the network as it changes.
-  [Multihop](/docs/multihop) limits the entry to what the network carries when it starts, and
-  shrinks the exit to fit.
+- **MTU** must be between 576 and 9000. If you don't set one, WG Tunnel picks it for you, like the
+  official WireGuard apps:
+  - <Android /> 1280.
+  - <Desktop /> Your network's MTU minus 80, between 576 and 1420 (at least 1280 for a tunnel with an
+    IPv6 address). It follows the network as it changes. [Multihop](/docs/multihop) limits the entry
+    to what the network carries when it starts, and shrinks the exit to fit.
+
   The automatic MTU assumes your own network is the narrowest point on the way to the server. If
   large downloads stall or some sites won't load, a link further along is probably smaller (common with
   PPPoE or some mobile networks). Set a lower MTU, like 1380, or 1280, which works almost
@@ -138,14 +144,16 @@ docs must match your server, and `HeaderProtectionKey` needs `S1` to `S4` each s
 ### DisallowedIPs
 
 `DisallowedIPs` under `[Peer]` keeps ranges out of the tunnel, without having to work out the
-`AllowedIPs` that cover everything else. WG Tunnel subtracts them from `AllowedIPs` for you. On Android it's
-a field in the Peer section of the editor; on desktop, add the line to the config.
+`AllowedIPs` that cover everything else. WG Tunnel subtracts them from `AllowedIPs` for you. On Android, set it in
+the Peer section of the editor. On desktop, add the line to the config.
 
 <Desktop /> A full tunnel with `DisallowedIPs` is still treated as a full tunnel, so its leak protection
 stays on and only the disallowed ranges are let through.
 
-`DisallowedIPs` can't remove everything in `AllowedIPs`. The config is rejected instead, since an empty
-`AllowedIPs` would mean the whole internet.
+:::note
+`DisallowedIPs` can't remove everything in `AllowedIPs`. A config that tries is rejected, because an
+empty `AllowedIPs` would send all traffic through the tunnel, the opposite of what you want.
+:::
 
 #### In exported configs
 
@@ -162,7 +170,7 @@ PublicKey = fE4xN3zK9pL8mWqT2rYvJ5uX6cD1bA0hG7iZkQ9oP2w=
 Endpoint = my-server.com:51820
 AllowedIPs = 0.0.0.0/1, 128.0.0.0/2, 192.0.0.0/9, 192.128.0.0/11, 192.160.0.0/13, 192.169.0.0/16, 192.170.0.0/15, 192.172.0.0/14, 192.176.0.0/12, 192.192.0.0/10, 193.0.0.0/8, 194.0.0.0/7, 196.0.0.0/6, 200.0.0.0/5, 208.0.0.0/4, 224.0.0.0/3, ::/0
 PresharedKey = kX9mP2rT5yU7zC0hF3eI6oQ8vJ1nM4kL2wB9xD6tA3u=
-PersistentKeepalive = 25-40
+PersistentKeepalive = 25
 ```
 
 Any WireGuard app can use that file. When you import it back into WG Tunnel, the `# WGTunnel` lines
@@ -177,8 +185,8 @@ stay reachable. For other ranges, use [DisallowedIPs](#disallowedips).
 
 ### Amnezia Quick Actions
 
-For the Interface section's quick actions (Amnezia Compatibility and Mimic protocols), see
-[AmneziaWG](/docs/amneziawg#quick-actions).
+The tunnel editor has two actions that fill in AmneziaWG values for you, **Amnezia Compatibility**
+and **Mimic protocols**. See [AmneziaWG quick actions](/docs/amneziawg#quick-actions).
 
 ### Rotate Keys
 
@@ -191,12 +199,18 @@ button. Nothing changes until you save.
 
 While a tunnel is running, **Live configuration** shows the config the engine is actually using,
 including values applied by [Apply to all tunnels](#apply-to-all-tunnels) and the resolved endpoint.
-For a [multihop](/docs/multihop) tunnel, it shows both the exit and entry tunnels.
+It also shows each peer's stats, like the last handshake and data sent and received, and keeps them
+updated. For a [multihop](/docs/multihop) tunnel, it shows both the exit and entry tunnels.
 
 ## Pre-Up and Post-Down Scripts
 
 `PreUp`, `PostUp`, `PreDown`, and `PostDown` in a tunnel's config run commands before or after it
 starts and stops, for things like logging or custom routing rules.
+
+:::warning
+Scripts run with full admin rights, so a config's scripts can do anything on your device. Only use
+configs with scripts from sources you trust, and check the script lines before importing.
+:::
 
 <PlatformSplit>
 <Android>
@@ -207,8 +221,8 @@ Scripts need a rooted device, since they run in a root shell. They work in every
 </Android>
 <Desktop>
 
-No extra setup. The daemon already runs as a system service, so scripts run with the privileges it
-has.
+Scripts work out of the box. They run from the daemon, which is a system service, so they run with
+full admin rights (root on Linux and macOS, SYSTEM on Windows).
 
 </Desktop>
 </PlatformSplit>
@@ -223,8 +237,9 @@ These settings use one set of values for every tunnel, instead of editing each c
   [split tunneling](/docs/split-tunneling) app lists.
 
 :::note
-While one is on, it **replaces** those values in every tunnel's config, including values a tunnel sets
-itself, and a value left empty in the global setting is empty for every tunnel. Each tunnel's own
-values stay saved, unused, and come back when you turn the setting off.
-[Live configuration](#live-configuration) shows the values a running tunnel actually uses.
+While one is on, its values are used in place of each tunnel's own when the tunnel runs. This
+includes values a tunnel sets itself, and a value left empty in the global setting is left empty for
+every tunnel. Your saved configs aren't changed, so turning the setting off brings each tunnel's own
+values back. [Live configuration](#live-configuration) shows the values a running tunnel actually
+uses.
 :::

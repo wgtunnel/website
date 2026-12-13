@@ -43,7 +43,7 @@ share the same [core](https://github.com/wgtunnel/core), so most features work t
 | [Kill switch](/docs/kill-switch) | Block all traffic outside the tunnel, even when no tunnel is running | ✓ | ✓ |
 | [Encrypted and split DNS](/docs/dns) | DoH/DoT, split DNS by domain, and control over stray DNS requests | ✓ | ✓ |
 | [Encrypted peer resolution](/docs/dns#peer-resolution) | Resolve your server's hostname over DoH or DoT | ✓ | ✓ |
-| [Strict split tunneling](/docs/split-tunneling#strict-split-tunneling) | Stop excluded apps from detecting the VPN or your server's IP | ✓ | — |
+| [Strict split tunneling](/docs/split-tunneling#strict-split-tunneling) | Stop excluded apps from sending traffic through the tunnel to learn your server's IP | ✓ | — |
 | Packet TTL | Set the TTL of outgoing packets, mainly to hide hotspot sharing from your carrier | ✓² | ✓ |
 
 ² Not in the [Google Play build](/docs/android/platform-notes#app-flavors).
@@ -55,7 +55,7 @@ share the same [core](https://github.com/wgtunnel/core), so most features work t
 | [Deferred endpoint bootstrapping](/docs/deferred-endpoint-bootstrapping) | Traffic is protected the moment a tunnel starts, even before the server is reachable | ✓ | ✓ |
 | [Seamless recovery](/docs/tunnel-recovery#seamless-recovery) | Reconnect after failures or network changes without dropping protection | ✓ | ✓ |
 | [Dynamic DNS recovery](/docs/tunnel-recovery#dynamic-dns-recovery) | Follow a server whose dynamic DNS address changes | ✓ | ✓ |
-| [IPv6 fallback and restore](/docs/tunnel-recovery#ipv6-fallback-and-restore) | Fall back to IPv4 when IPv6 fails, and switch back when it returns | ✓ | ✓ |
+| [IPv6 fallback and restore](/docs/tunnel-recovery#ipv6-fallback-and-restore) | Connect to the server (peer endpoint) over IPv4 when IPv6 fails, and switch back when it returns. Doesn't change traffic inside the tunnel | ✓ | ✓ |
 | [IP4P endpoints](/docs/guides/ip4p-self-hosting) | Connect to a self-hosted server behind CGNAT | ✓ | ✓ |
 
 ## Modes and routing
@@ -92,7 +92,7 @@ share the same [core](https://github.com/wgtunnel/core), so most features work t
 
 | Feature | What it does | Android | Desktop |
 |---|---|:---:|:---:|
-| [App lock](/docs/security-and-backup#app-lock) | Require a PIN to open the app | ✓ | — |
+| [App lock](/docs/security-and-backup#app-lock) | Require a PIN to open the app or control tunnels from the widget, tiles, shortcuts, and notification | ✓ | — |
 | [Screen recording protection](/docs/security-and-backup#screen-recording-protection) | Block screenshots of screens showing keys or server addresses | ✓ | — |
 | [Backup and restore](/docs/security-and-backup#backup-and-restore) | Back up all app data, optionally protected with a password | ✓ | — |
 | [Encrypted storage](/docs/security-and-backup#encrypted-storage) | Tunnel configs are encrypted at rest, with the key in your system keyring | — | ✓ |

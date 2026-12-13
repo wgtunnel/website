@@ -5,10 +5,9 @@ slug: /multihop
 
 # Multihop
 
-Multihop sends a tunnel through a second tunnel, so your traffic reaches the internet through two
-servers with a layer of encryption for each one. Both hops run on your device, so it
-needs no support from either server, and you can mix WireGuard and AmneziaWG tunnels, servers, and
-providers freely.
+Multihop sends a tunnel through a second tunnel, so your traffic is encrypted twice and reaches the
+internet through two servers. WG Tunnel sets up both tunnels on your device, so the servers don't need
+any multihop support, and you can mix WireGuard and AmneziaWG tunnels, servers, and providers freely.
 
 ```text
 Your device
@@ -44,13 +43,15 @@ or the operators share information.
 
 Each destination uses the hop whose `AllowedIPs` match it most specifically, and the exit when both
 match equally. A range only the entry's `AllowedIPs` cover, such as a home network behind the entry
-server, goes through the entry alone. That traffic is protected by the entry's encryption, but the
-entry server can see it, as with a single tunnel.
+server, goes through the entry alone. That traffic is encrypted only once, so it gets the same
+protection as a regular single tunnel: it's hidden from your local network, but the entry server can
+see where it's going.
 
 ## On-device vs. provider multihop
 
-Some VPN providers offer their own multihop, set up with the provider instead of in WG Tunnel. To WG
-Tunnel it looks like a single tunnel, and how private it is depends on how the provider built it:
+Some VPN providers offer multihop on their side: you pick a multihop server in their app or website
+and get a normal config for it. WG Tunnel only sees a single tunnel, and the second hop happens on the
+provider's servers. How private that is depends on how the provider does it:
 
 - **Server-side relaying**: your tunnel ends at the first server, which decrypts your traffic and
   encrypts it again in a new tunnel to the second. The first server can see your traffic in between,
