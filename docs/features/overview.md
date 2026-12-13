@@ -74,7 +74,7 @@ share the same [core](https://github.com/wgtunnel/core), so most features work t
 
 | Feature | What it does | Android | Desktop |
 |---|---|:---:|:---:|
-| [Auto-tunneling](/docs/auto-tunneling) | Turn tunnels on, off, or switch them based on Wi-Fi, Ethernet, or mobile data | ✓ | ✓ |
+| [Auto-tunneling](/docs/auto-tunneling) | Turn tunnels on, off, or switch them based on Wi-Fi, Ethernet, or (on Android) mobile data | ✓ | ✓ |
 | [Wi-Fi detection methods](/docs/auto-tunneling#wi-fi-detection-method-android-only) | Read the Wi-Fi name without location permission, using Shizuku or root | ✓ | N/A |
 | [Start on boot or login](/docs/startup-and-quick-access) | Bring your tunnel or auto-tunneling back after a restart | ✓ | ✓ |
 | [Remote control](/docs/android/integrations#remote-app-control-with-intents) | Control tunnels from Tasker, MacroDroid, and similar apps | ✓ | — |
