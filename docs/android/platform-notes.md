@@ -49,14 +49,14 @@ offers each new nightly build, even when your store app also updates them.
   the [latest verification results](https://shields.rbtlog.dev/com.zaneschepke.wireguardautotunnel).
 - **Checksum**: GitHub lists each file's SHA-256 next to it on the
   [release page](https://github.com/wgtunnel/android/releases). Comparing it with
-  `sha256sum wgtunnel.apk` confirms your download matches the file on GitHub, but not who built it,
+  `sha256sum` on the APK confirms your download matches the file on GitHub, but not who built it,
   so also check the signing certificate.
 - **Signing certificate**: the standalone and F-Droid APKs on GitHub are signed with WG Tunnel's
   release certificate. To check an APK you downloaded, run
   [apksigner](https://developer.android.com/tools/apksigner) on it:
 
   ```sh
-  apksigner verify --print-certs wgtunnel.apk | grep SHA-256
+  apksigner verify --print-certs [path to APK file] | grep SHA-256
   ```
 
   It should report the certificate's SHA-256 digest as
