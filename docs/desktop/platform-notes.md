@@ -58,3 +58,32 @@ Requires macOS 13 (Ventura) or later.
   Keyring or KWallet), if one is running and unlocked. Without a keyring, the key is saved in a file
   under `~/.local/share/wgtunnel/` that only your user account can read. A keyring is recommended,
   but not required.
+
+## Verifying Your Download
+
+GitHub lists each file's SHA-256 next to it on the
+[release page](https://github.com/wgtunnel/desktop/releases). Comparing it with `sha256sum` on Linux
+or macOS, or `Get-FileHash` in PowerShell, confirms your download matches the file on GitHub, but
+not who built it. The checks below confirm the file comes from WG Tunnel.
+
+- **Windows**: The installer and the portable app are Authenticode signed. Check the file's
+  **Properties → Digital Signatures**, or run `Get-AuthenticodeSignature` in PowerShell.
+- **macOS**: The app is signed with a Developer ID and notarized by Apple, and macOS checks this when
+  you open it.
+- **Linux**: Installing through apt, Copr, or the AUR verifies the package for you. For a file
+  downloaded from [GitHub releases](https://github.com/wgtunnel/desktop/releases), each release
+  includes a `SHA256SUMS` file signed with WG Tunnel's release key. Download `SHA256SUMS` and
+  `SHA256SUMS.asc` next to your file, then run:
+
+  ```bash
+  curl -fsSL https://apt.wgtunnel.com/wgtunnel-archive-keyring.asc | gpg --import
+  gpg --verify SHA256SUMS.asc SHA256SUMS
+  sha256sum --check --ignore-missing SHA256SUMS
+  ```
+
+  `gpg --verify` should report a **Good signature** made with key
+  `21A75575BFAF91C304A72DA582217F0566F9B4A5`. If it names a different key, don't trust the download.
+  The same fingerprint is in each release's notes and on
+  [keyserver.ubuntu.com](https://keyserver.ubuntu.com/pks/lookup?search=0x21A75575BFAF91C304A72DA582217F0566F9B4A5&op=index).
+  gpg also warns that the key isn't certified with a trusted signature. That's expected for a key
+  you haven't signed yourself, so the fingerprint check is what counts.

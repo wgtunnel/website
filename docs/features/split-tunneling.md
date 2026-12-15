@@ -66,6 +66,11 @@ app list for every tunnel. While it's on, that list is used in place of each tun
 the tunnel runs, even if the global list is empty. Saved configs aren't changed, so a tunnel's own
 lists come back when you turn it off.
 
+## Multihop
+
+In [multihop](/docs/multihop#split-tunneling), the exit tunnel's list applies, and apps the entry
+tunnel bypasses bypass the exit too.
+
 ## Config Fields
 
 The app lists are stored in the tunnel's config, under `[Interface]`, as comma-separated package names.

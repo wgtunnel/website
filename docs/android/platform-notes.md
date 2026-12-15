@@ -47,12 +47,33 @@ offers each new nightly build, even when your store app also updates them.
 - **Reproducible builds**: [IzzyOnDroid](https://izzyondroid.org) rebuilds each release of the F-Droid flavor from source and
   checks that it matches the published APK, which confirms the app is built from the public code. See
   the [latest verification results](https://shields.rbtlog.dev/com.zaneschepke.wireguardautotunnel).
-- **Signing certificate**: every GitHub release lists the SHA-256 fingerprint of the signing
-  certificate. To check an APK you downloaded:
+- **Checksum**: GitHub lists each file's SHA-256 next to it on the
+  [release page](https://github.com/wgtunnel/android/releases). Comparing it with
+  `sha256sum wgtunnel.apk` confirms your download matches the file on GitHub, but not who built it,
+  so also check the signing certificate.
+- **Signing certificate**: the standalone and F-Droid APKs on GitHub are signed with WG Tunnel's
+  release certificate. To check an APK you downloaded, run
+  [apksigner](https://developer.android.com/tools/apksigner) on it:
 
   ```sh
   apksigner verify --print-certs wgtunnel.apk | grep SHA-256
   ```
+
+  It should report the certificate's SHA-256 digest as
+  `5204d82e766e8aa14dcbb06dc70aebae2bdd812d4d6203cd521a8a685d7d3d80`. If it shows a different value,
+  don't install the APK. The same fingerprint is listed in each
+  [GitHub release](https://github.com/wgtunnel/android/releases), so you can check it against a
+  second source.
+
+  apksigner comes with the Android SDK
+  [Build-Tools](https://developer.android.com/tools/releases/build-tools), which you can install
+  from Android Studio's SDK Manager or with `sdkmanager`. It's in the `build-tools/<version>/`
+  folder of your SDK. On Debian and Ubuntu, you can also install it with `sudo apt install apksigner`.
+
+:::note
+The Google Play build is signed by Google with a different certificate, so it won't match this
+fingerprint. Google Play checks its own downloads.
+:::
 
 ## GrapheneOS
 
