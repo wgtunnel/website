@@ -20,6 +20,7 @@ you first asking for payment.
 
 Yes, including Google TV. Amazon Fire TV isn't officially supported, but works when sideloaded. See
 [Android TV](/docs/android/platform-notes#android-tv) for what's different there.
+
 ## What is the difference between WG Tunnel's app flavors?
 
 See [App Flavors](/docs/android/platform-notes#app-flavors).
@@ -82,3 +83,12 @@ to a fully userspace engine, and desktop has been userspace-only from the start.
 features like the kill switch, seamless recovery, and deferred endpoint bootstrapping, and the official WireGuard
 Android app already offers a good kernel mode. It isn't ruled out for good, but it isn't on the
 roadmap.
+
+## Will WG Tunnel support MASQUE?
+
+No, it isn't planned. MASQUE is a separate protocol that tunnels traffic over HTTP/3 (QUIC), and it
+isn't related to WireGuard. WG Tunnel is a client for WireGuard and protocols built on it, like
+AmneziaWG, so supporting MASQUE would mean building a second VPN client into the app.
+
+Some services, like Cloudflare WARP, can use either MASQUE or WireGuard. Their WireGuard configs work
+in WG Tunnel.
