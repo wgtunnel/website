@@ -7,9 +7,25 @@ slug: /security-and-backup
 
 ## App Lock <Android /> {/* #app-lock */}
 
-**App lock** (under **Security**) requires a PIN to open the app and to control tunnels from
-outside it. The home screen widget, quick settings tiles, app shortcuts, and the buttons on the
-tunnel notification all ask for the PIN before turning a tunnel or auto-tunneling on or off.
+**App lock** (under **Security**) asks you to unlock WG Tunnel before it opens. With two options:
+
+- **Device lock**: your fingerprint, face, or screen lock. It's only offered when your device has a
+  screen lock, and not on Android TV.
+- **App PIN**: a 4-digit PIN just for WG Tunnel.
+
+After the app has been in the background for a minute, it locks again.
+
+**Lock quick controls** is on by default. It requires an unlock before a home screen widget,
+quick settings tile, app shortcut, or tunnel notification button can turn a tunnel or auto-tunneling
+on or off. Turn it off to use those controls directly, while the app itself stays locked.
+
+Turning app lock off, changing how it unlocks, or turning off **Lock quick controls** asks you to
+unlock first.
+
+:::note
+If you use device lock and then remove your device's screen lock, the app opens without asking.
+Set a screen lock again, or switch to an app PIN to restore the lock.
+:::
 
 ## Screen Recording Protection <Android /> {/* #screen-recording-protection */}
 

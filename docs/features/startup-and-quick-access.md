@@ -132,7 +132,7 @@ stops all of them. When nothing is running, turning on starts the tunnels you us
 [default tunnel](/docs/tunnels#wireguard-and-amneziawg) if you haven't used one yet.
 
 If [app lock](/docs/security-and-backup#app-lock) is on, the widget, tiles, shortcuts, and
-notification buttons ask for your PIN first.
+notification buttons ask you to unlock first, unless you've turned off **Lock quick controls**.
 
 For control from automation apps like Tasker, see
 [Remote Control](/docs/android/integrations#remote-app-control-with-intents).

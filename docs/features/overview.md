@@ -92,7 +92,7 @@ share the same [core](https://github.com/wgtunnel/core), so most features work t
 
 | Feature | What it does | Android | Desktop |
 |---|---|:---:|:---:|
-| [App lock](/docs/security-and-backup#app-lock) | Require a PIN to open the app or control tunnels from the widget, tiles, shortcuts, and notification | ✓ | — |
+| [App lock](/docs/security-and-backup#app-lock) | Require your device lock or a PIN to open the app or control tunnels from the widget, tiles, shortcuts, and notification | ✓ | — |
 | [Screen recording protection](/docs/security-and-backup#screen-recording-protection) | Block screenshots of screens showing keys or server addresses | ✓ | — |
 | [Backup and restore](/docs/security-and-backup#backup-and-restore) | Back up all app data, optionally protected with a password | ✓ | — |
 | [Encrypted storage](/docs/security-and-backup#encrypted-storage) | Tunnel configs are encrypted at rest, with the key in your system keyring | — | ✓ |
