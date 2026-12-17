@@ -130,9 +130,9 @@ const config: Config = {
             maxHeadingLevel: 4,
         },
         announcementBar: {
-            id: 'announcement-v2',
+            id: 'announcement-desktop',
             content:
-                '🚀 <strong>WG Tunnel Desktop 2.0 is here! </strong><a href="/blog/desktop-v2">Read more</a>',
+                '🖥️ <strong>Now available on Windows, macOS, and Linux.</strong> <a href="/download">Download</a>',
             backgroundColor: 'var(--background)',
             textColor: 'var(--text)',
             isCloseable: false,
