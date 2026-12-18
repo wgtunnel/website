@@ -56,7 +56,8 @@ When Android starts WG Tunnel through Always-on VPN, WG Tunnel decides what to r
 4. Otherwise your **default tunnel** starts, but only if no tunnel is already running. Always-on
    never replaces a tunnel you started.
 
-The tunnel starts in your current [app mode](/docs/app-modes): VPN, Lockdown, or Local proxy.
+The tunnel starts in your current [app mode](/docs/app-modes), whether that's VPN, Lockdown, or Local
+proxy.
 
 #### Turning Tunnels Off
 

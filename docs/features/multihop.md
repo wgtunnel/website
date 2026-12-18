@@ -44,7 +44,7 @@ or the operators share information.
 Each destination uses the hop whose `AllowedIPs` match it most specifically, and the exit when both
 match equally. A range only the entry's `AllowedIPs` cover, such as a home network behind the entry
 server, goes through the entry alone. That traffic is encrypted only once, so it gets the same
-protection as a regular single tunnel: it's hidden from your local network, but the entry server can
+protection as a regular single tunnel. It's hidden from your local network, but the entry server can
 see where it's going.
 
 ## Split tunneling <Android /> {/* #split-tunneling */}
@@ -70,9 +70,9 @@ With global split tunneling on, its app list applies to both hops.
 
 ## On-device vs. provider multihop
 
-Some VPN providers offer multihop on their side: you pick a multihop server in their app or website
+Some VPN providers offer multihop on their side. You pick a multihop server in their app or website
 and get a normal config for it. WG Tunnel only sees a single tunnel, and the second hop happens on the
-provider's servers. How private that is depends on how the provider does it:
+provider's servers. How private that is depends on which of two approaches the provider uses.
 
 - **Server-side relaying**: your tunnel ends at the first server, which decrypts your traffic and
   encrypts it again in a new tunnel to the second. The first server can see your traffic in between,

@@ -49,7 +49,7 @@ updated instead of restarting the whole tunnel.
 ## IPv6 Fallback and Restore
 
 These settings choose which of the server's addresses (the peer endpoint) WG Tunnel connects to, IPv4
-or IPv6. They don't affect traffic inside the tunnel: which addresses get routed through it still
+or IPv6. They don't affect traffic inside the tunnel. Which addresses get routed through it still
 comes from the tunnel's `Address` and `AllowedIPs`, whichever endpoint address is in use.
 
 Two per-tunnel settings:

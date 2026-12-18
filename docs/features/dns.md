@@ -131,8 +131,8 @@ WG Tunnel answers DNS itself instead of passing queries to the servers in your c
 1. Your device's DNS server is set to a placeholder address inside the tunnel, `198.18.0.2` (and
    `2001:db8::53` when the tunnel has IPv6). Nothing actually listens there.
 2. DNS queries to that address are caught as they enter the tunnel, before they reach WireGuard.
-3. WG Tunnel's built-in resolver answers them following your mode: plain DNS, DoH, or DoT to your
-   resolver, split by domain, or to your local network.
+3. WG Tunnel's built-in resolver answers them the way your mode is set up, whether that's plain DNS,
+   DoH, or DoT to your resolver, split by domain, or to your local network.
 4. The answer is written back as if the placeholder server had sent it.
 
 ```text

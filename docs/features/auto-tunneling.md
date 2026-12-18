@@ -72,7 +72,7 @@ Choose how WG Tunnel retrieves Wi-Fi details, such as the network name, for auto
 
 Use patterns in trusted names, mapped names, and BSSID rules.
 
-> **Note:** Escape special characters in Wi-Fi names with a leading `\`. For example: `\(5G\) Wifi*`. Characters needing escape include: `.^$+{}[]|()` and `*?` (when they're part of the actual Wi-Fi name).
+> **Note:** Escape special characters in Wi-Fi names with a leading `\`, for example `\(5G\) Wifi*`. The characters that need escaping are `.^$+{}[]|()` and `*?`, when they're part of the actual Wi-Fi name.
 
 Supported wildcards:
 - `*`: Matches any sequence of characters.
