@@ -7,11 +7,11 @@ tags: [announcements]
 ---
 
 I wanted to take some time and reflect on the past year for WG Tunnel. It was a big year for the project and I want to
-highlight all that has been accomplished in that time.
+highlight everything that has been accomplished in that time.
 
 I also want to be open and transparent about where the project stands. **To keep up the current pace on WG Tunnel instead
-of taking another job, I need support to average about $2,000 a month by March.** Right now it's about $665, so I'm looking to
-close a gap of roughly $1,300 a month, through monthly support, one-time donations, or both.
+of taking another part-time job, I need support for the app to average $2,000 a month by March.** Right now it's about $665, so I'm looking to
+close a gap of roughly $1,300 a month.
 
 {/* truncate */}
 
@@ -19,7 +19,7 @@ close a gap of roughly $1,300 a month, through monthly support, one-time donatio
 
 In February, I shipped the first version of WG Tunnel for desktop. This initial version took an immense amount of work. I
 spent the entire winter building it. Since then, I've spent just as much time on version 2 of the desktop app, moving
-from a heavy JVM-based app to a natively compiled one that shares a core with Android.
+from a heavy JVM-based app to a natively compiled one that shares a core with Android, and supports Windows, macOS, and Linux.
 
 Across Android, desktop, and core, the year added up to:
 
@@ -40,16 +40,16 @@ Some of the bigger pieces:
 - **[AmneziaWG 3.x support](/docs/amneziawg).**
 - **[Strict split tunneling](/docs/split-tunneling), [app lock](/docs/security-and-backup), and a [home screen widget](/docs/startup-and-quick-access)** on Android.
 
-These are just the highlights. There were many more features and improvements this year than I can fit here.
+These are just the highlights. There were many more features and improvements this year.
 
 ## How I Work on WG Tunnel
 
 I dedicate more than 40 hours a week to WG Tunnel. I work on it 7 days a week, averaging 6 hours a day, with only a few days
-off here and there. Not all of that is code. A good amount of it is investigating issues, answering emails, replying to Play
-reviews, thanking donors, and researching how to build the app right.
+off here and there. Not all of that is code. A good amount of it is investigating issues, answering emails, testing, replying to Play
+reviews, thanking supporters, and researching how to build the app right.
 
-As many of you know, I try very hard to answer every message, issue, donation, and review. Staying close and available to the people who use WG
-Tunnel is the part I enjoy most, and a big part of why it keeps getting better. This is something I want to keep doing.
+As many of you know, I try very hard to answer every message, issue, donation, and review. Being actively engaged with the people who use WG
+Tunnel is the part I enjoy most, and a big part of why the app keeps getting better.
 
 I do all of this alongside part-time work, building a house for my family by myself, and being a husband and a father of one,
 with our second on the way.
@@ -87,35 +87,35 @@ After costs, that leaves about $6,950 for the year, or around $580 a month, for 
 
 ## A Fork in the Road
 
-For the past year and a half, I've been living mostly off savings to build all of this. That can't last, so I have a
-choice to make. I either pick up another part-time job, or WG Tunnel becomes a real part-time income. I need to
+For the past year and a half, I've been largely living off of savings to build all of this. Those savings are coming to an end, so I have a
+choice to make. I can either pick up another part-time job, or WG Tunnel becomes a real part-time income. I need to
 make that decision by March.
 
-My first goal is **$2,000 a month**. That's still only about $10.50 an hour for the time I put in, but it would let me
-keep WG Tunnel as my main work instead of taking another job. It's a first step. Longer term, I'd love to work on WG
+My first goal is **$2,000 a month**. That's still only about $10.50 an hour for the time I put in, but it would allow me
+to keep WG Tunnel as my main work instead of taking another job. It's a first step. Longer term, I'd love to work on WG
 Tunnel full time.
 
-I'm not only relying on donations. I'm also reaching out to companies and projects about sponsoring WG Tunnel, on the
+I'm not relying only on user donations. I'm also reaching out to companies and projects about sponsoring WG Tunnel, on the
 same terms as everyone else.
 
-I'm not asking for a handout. I want to keep shipping real features and giving real support, the same way I always have.
+I'm not asking for a handout. I want to keep shipping real features that add value for users and keep providing active support, the same way I always have.
 
 Three different companies have offered to buy WG Tunnel's Google Play listing. WG Tunnel is open source under the MIT
-license, so they weren't after the code. Anyone can use that for free. They wanted the listing and its users, so they
-could add ads and paywalls. I've turned them all down, and I always will, as I [promised](/about#my-promise).
+license, so they weren't after the code. They wanted the listing and its users, so they
+could inject ads and paywalls. I've turned them all down, and I always will, as I [promised](/about#my-promise).
 
-I also won't accept government funding or funding with strings attached. Sponsors get recognition, not a say in the roadmap. Your support is what keeps WG Tunnel independent.
+I also won't accept government funding or funding with strings attached. Sponsors get recognition, not a say in the roadmap. You, the users, are what keeps WG Tunnel independent.
 
-If we don't reach the goal, WG Tunnel isn't going away. I won't let the project die. But with a second job, I'd only be
-able to work on it a few hours at night and on weekends. A critical fix that might normally take me a day or two now could take a week
-or more, and smaller issues would wait even longer. Most of the roadmap below would stall.
+If we don't reach the goal, I won't let the project die. But with another job, I'd only be
+able to work on it a few hours at night and on weekends. A bug fix that normally takes me a day or two could take a week
+or more, and smaller issues might have to wait even longer. New features and the roadmap below would largely stall.
 
 ## Where I Want the Project to Go
 
-First up is a new kill switch for Android. It replaces Lockdown mode and works with both VPN and proxy mode, like it
+I'm currently working on a new kill switch for Android to replace Lockdown mode. It works in both VPN and proxy mode, like it
 does on desktop.
 
-After that, here's what's next. Most of these are among the most requested features.
+After that, here's what's next. These are the most requested features:
 
 - **Failover.** Switch to another tunnel, or stop the tunnel, when your server goes down.
   ([#1228](https://github.com/wgtunnel/android/issues/1228), [#985](https://github.com/wgtunnel/android/issues/985))
@@ -131,19 +131,19 @@ After that, here's what's next. Most of these are among the most requested featu
 - **Running more than one tunnel at once.** This one is a bigger project, so it's further out.
   ([#1383](https://github.com/wgtunnel/android/issues/1383))
 
-Over the next few months, I'll be pushing extra hard on these, so you can see what your support makes possible.
+Over the next couple months, I'll be pushing extra hard on these, so you can see what your support makes possible.
 You can upvote these issues, or [fund one](/sponsors#fund-a-feature) to help it get built sooner.
 
 ## How You Can Help
 
-About 250,000 people use WG Tunnel across Android and desktop, and fewer than 1 in 500 users support it today.
+WG Tunnel now has about 250,000 users across Android and desktop, and fewer than 1 in 500 support the app today.
 For many of you, WG Tunnel is how you stay connected under heavy internet censorship, often in countries where donating
-isn't possible. Support from those who are able helps keep it free for everyone. For example, about 270 people giving $5 a month would close the gap.
+isn't possible. Support from those who are able to donate is critical to keeping the app maintained and improving.
 
 - **Give monthly.** Monthly support helps most, because I can plan around it. Monthly sponsors on
   [GitHub](https://github.com/sponsors/zaneschepke) and patrons on [Liberapay](https://liberapay.com/zaneschepke) are
-  recognized on the [Sponsors page](/sponsors), the main website page, and in the WG Tunnel READMEs, starting at $3 a month.
-- **Fund a feature.** Want something sooner? You can [put a one-time donation toward a feature](/sponsors#fund-a-feature).
+  recognized on the [homepage](/) and the [Sponsors page](/sponsors) starting at $3 a month, and in the WG Tunnel READMEs starting at $10 a month.
+- **Fund a feature.** You can [put a one-time donation toward a feature](/sponsors#fund-a-feature).
 - **Give once.** [Ko-fi](https://ko-fi.com/zaneschepke) and [crypto](/donate) work well for one-time donations.
 - **Sponsor as a company.** If your company or project relies on WG Tunnel, or just wants to support the project, I'd love to hear
   from you at [support@wgtunnel.com](mailto:support@wgtunnel.com).
@@ -153,7 +153,7 @@ All the options are on the [Donate page](/donate).
 
 ## Thank You
 
-Thank you for using WG Tunnel, and for any support you're able to give. I'm truly grateful for
+Thank you so much for using WG Tunnel, and for any support you're able to give. I'm truly grateful and humbled by
 the community that has grown around the app and all of the support you have given me thus far.
 
 Zane
