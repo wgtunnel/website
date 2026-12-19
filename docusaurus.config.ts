@@ -130,12 +130,12 @@ const config: Config = {
             maxHeadingLevel: 4,
         },
         announcementBar: {
-            id: 'announcement-desktop',
+            id: 'announcement-road-ahead',
             content:
-                '🖥️ <strong>Now available on Windows, macOS, and Linux.</strong> <a href="/download">Download</a>',
+                '❤️ <strong>WG Tunnel is at a fork in the road.</strong> <a href="/blog/the-road-ahead">Read the update</a>',
             backgroundColor: 'var(--background)',
             textColor: 'var(--text)',
-            isCloseable: false,
+            isCloseable: true,
         },
         navbar: {
             title: appName,

@@ -38,6 +38,10 @@
   box-shadow: none !important;
 }
 
+.theme-announcement-bar .close {
+  color: var(--text);
+}
+
 /* Flat design everywhere: strip the harsh default borders/shadows Infima
    puts on cards, code blocks, tables, admonitions, and pagination, in favor
    of the same subtle 8%-white divider used on apt/fdroid (or none at all). */
