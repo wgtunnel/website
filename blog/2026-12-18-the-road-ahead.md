@@ -9,8 +9,9 @@ tags: [announcements]
 I wanted to take some time and reflect on the past year for WG Tunnel. It was a big year for the project and I want to
 highlight all that has been accomplished in that time.
 
-I also want to be open and transparent about where the project stands, what it costs, what it earns, and a decision I need to
-make for the path ahead.
+I also want to be open and transparent about where the project stands. **To keep up the current pace on WG Tunnel instead
+of taking another job, I need support to average about $2,000 a month by March.** Right now it's about $665, so I'm looking to
+close a gap of roughly $1,300 a month, through monthly support, one-time donations, or both.
 
 {/* truncate */}
 
@@ -105,8 +106,9 @@ could add ads and paywalls. I've turned them all down, and I always will, as I [
 
 I also won't accept government funding or funding with strings attached. Sponsors get recognition, not a say in the roadmap. Your support is what keeps WG Tunnel independent.
 
-If we don't reach the goal, WG Tunnel isn't going away. I won't let the project die. But with a second job, I'll have far
-less time for it, and new features and fixes will come much more slowly.
+If we don't reach the goal, WG Tunnel isn't going away. I won't let the project die. But with a second job, I'd only be
+able to work on it a few hours at night and on weekends. A critical fix that might normally take me a day or two now could take a week
+or more, and smaller issues would wait even longer. Most of the roadmap below would stall.
 
 ## Where I Want the Project to Go
 
@@ -136,7 +138,7 @@ You can upvote these issues, or [fund one](/sponsors#fund-a-feature) to help it 
 
 About 250,000 people use WG Tunnel across Android and desktop, and fewer than 1 in 500 users support it today.
 For many of you, WG Tunnel is how you stay connected under heavy internet censorship, often in countries where donating
-isn't possible. Support from those who are able helps keep it free for everyone. Reaching the goal takes about 270 more people giving $5 a month.
+isn't possible. Support from those who are able helps keep it free for everyone. For example, about 270 people giving $5 a month would close the gap.
 
 - **Give monthly.** Monthly support helps most, because I can plan around it. Monthly sponsors on
   [GitHub](https://github.com/sponsors/zaneschepke) and patrons on [Liberapay](https://liberapay.com/zaneschepke) are
