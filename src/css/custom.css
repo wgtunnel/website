@@ -313,3 +313,26 @@ h3 .pf {
     font-size: 13px;
   }
 }
+
+.docs-breadcrumbs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 0.8rem;
+}
+
+.docs-breadcrumbs-row .theme-doc-breadcrumbs {
+  margin-bottom: 0;
+}
+
+.docs-versions {
+  display: flex;
+  gap: 6px;
+}
+
+.docs-versions .pf {
+  margin: 0;
+  vertical-align: baseline;
+}
