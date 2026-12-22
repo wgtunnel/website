@@ -1,5 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import styles from './styles.module.css';
+import {fetchRelease} from '../../util/releases';
 
 const repos = {
     android: 'https://api.github.com/repos/wgtunnel/android/releases/latest',
@@ -53,8 +54,7 @@ export default function ReleaseVersion({
         }
 
         let cancelled = false;
-        fetch(repos[repo])
-            .then((response) => (response.ok ? response.json() : null))
+        fetchRelease(repos[repo])
             .then((data) => {
                 const tag = data ? versionFromRelease(repo, data) : '';
                 if (!tag || cancelled) {

@@ -16,6 +16,8 @@ import { SiFdroid, SiChocolatey, SiHomebrew } from 'react-icons/si';
 import { downloadLatestAsset } from '../util/downloadLatestAsset';
 import ReleaseVersion from '../components/ReleaseVersion';
 import ZapstoreIcon from '../components/icons/ZapstoreIcon';
+import AltDownloadLinks from '../components/AltDownloadLinks';
+import Checksums from '../components/Checksums';
 
 # Download WG Tunnel
 
@@ -49,11 +51,30 @@ import ZapstoreIcon from '../components/icons/ZapstoreIcon';
                 icon={ZapstoreIcon}
             />
             <OutlinedIconButton
-                onClick={() => downloadLatestAsset('https://api.github.com/repos/wgtunnel/android/releases/latest', /^wgtunnel-standalone-.*\.apk$/i)}
+                onClick={() => downloadLatestAsset('https://api.github.com/repos/wgtunnel/android/releases/latest', /^wgtunnel-standalone-(?!.*-(arm64|armv7)\.apk$).*\.apk$/i)}
                 label="Download .apk"
                 icon={FaAndroid}
             />
         </div>
+
+        <AltDownloadLinks
+            lead="Smaller downloads for specific devices:"
+            releaseUrl="https://api.github.com/repos/wgtunnel/android/releases/latest"
+            items={[
+                { label: 'arm64', regex: /^wgtunnel-standalone-.*-arm64\.apk$/i },
+                { label: 'armv7', regex: /^wgtunnel-standalone-.*-armv7\.apk$/i },
+            ]}
+        />
+
+        <Checksums
+            releaseUrl="https://api.github.com/repos/wgtunnel/android/releases/latest"
+            verifyHref="/docs/android/platform-notes#verifying-your-download"
+            files={[
+                { label: 'universal', regex: /^wgtunnel-standalone-(?!.*-(arm64|armv7)\.apk$).*\.apk$/i },
+                { label: 'arm64', regex: /^wgtunnel-standalone-.*-arm64\.apk$/i },
+                { label: 'armv7', regex: /^wgtunnel-standalone-.*-armv7\.apk$/i },
+            ]}
+        />
 
         ## Nightly Build <ReleaseVersion repo="android-nightly" /> {/* #android-nightly */}
 
@@ -74,11 +95,30 @@ import ZapstoreIcon from '../components/icons/ZapstoreIcon';
                 icon={ZapstoreIcon}
             />
             <OutlinedIconButton
-                onClick={() => downloadLatestAsset('https://api.github.com/repos/wgtunnel/android/releases/tags/nightly', /^wgtunnel-standalone-.*\.apk$/i)}
+                onClick={() => downloadLatestAsset('https://api.github.com/repos/wgtunnel/android/releases/tags/nightly', /^wgtunnel-standalone-(?!.*-(arm64|armv7)\.apk$).*\.apk$/i)}
                 label="Download .apk"
                 icon={FaAndroid}
             />
         </div>
+
+        <AltDownloadLinks
+            lead="Smaller downloads for specific devices:"
+            releaseUrl="https://api.github.com/repos/wgtunnel/android/releases/tags/nightly"
+            items={[
+                { label: 'arm64', regex: /^wgtunnel-standalone-.*-arm64\.apk$/i },
+                { label: 'armv7', regex: /^wgtunnel-standalone-.*-armv7\.apk$/i },
+            ]}
+        />
+
+        <Checksums
+            releaseUrl="https://api.github.com/repos/wgtunnel/android/releases/tags/nightly"
+            verifyHref="/docs/android/platform-notes#verifying-your-download"
+            files={[
+                { label: 'universal', regex: /^wgtunnel-standalone-(?!.*-(arm64|armv7)\.apk$).*\.apk$/i },
+                { label: 'arm64', regex: /^wgtunnel-standalone-.*-arm64\.apk$/i },
+                { label: 'armv7', regex: /^wgtunnel-standalone-.*-armv7\.apk$/i },
+            ]}
+        />
 
     </PlatformTab>
 
@@ -128,6 +168,14 @@ import ZapstoreIcon from '../components/icons/ZapstoreIcon';
                         icon={FaWindows}
                     />
                 </div>
+
+                <Checksums
+                    releaseUrl="https://api.github.com/repos/wgtunnel/desktop/releases/latest"
+                    verifyHref="/docs/desktop/platform-notes#verifying-your-download"
+                    files={[
+                        { label: 'Windows installer', regex: /^wgtunnel-.*-win-x64-nsis\.exe$/i },
+                    ]}
+                />
             </InstallMethod>
         </InstallMethods>
 
@@ -160,10 +208,24 @@ import ZapstoreIcon from '../components/icons/ZapstoreIcon';
                 <div className="download-container">
                     <OutlinedIconButton
                         onClick={() => downloadLatestAsset('https://api.github.com/repos/wgtunnel/desktop/releases/latest', /^wgtunnel-.*-linux-amd64\.deb$/i)}
-                        label="Download .deb"
+                        label="x86_64"
+                        icon={FaLinux}
+                    />
+                    <OutlinedIconButton
+                        onClick={() => downloadLatestAsset('https://api.github.com/repos/wgtunnel/desktop/releases/latest', /^wgtunnel-.*-linux-arm64\.deb$/i)}
+                        label="ARM64"
                         icon={FaLinux}
                     />
                 </div>
+
+                <Checksums
+                    releaseUrl="https://api.github.com/repos/wgtunnel/desktop/releases/latest"
+                    verifyHref="/docs/desktop/platform-notes#verifying-your-download"
+                    files={[
+                        { label: 'x86_64', regex: /^wgtunnel-.*-linux-amd64\.deb$/i },
+                        { label: 'ARM64', regex: /^wgtunnel-.*-linux-arm64\.deb$/i },
+                    ]}
+                />
 
                 ```bash
                 sudo apt install ./wgtunnel*.deb
@@ -189,10 +251,24 @@ import ZapstoreIcon from '../components/icons/ZapstoreIcon';
                 <div className="download-container">
                     <OutlinedIconButton
                         onClick={() => downloadLatestAsset('https://api.github.com/repos/wgtunnel/desktop/releases/latest', /^wgtunnel-.*-linux-x86_64\.rpm$/i)}
-                        label="Download .rpm"
+                        label="x86_64"
+                        icon={FaLinux}
+                    />
+                    <OutlinedIconButton
+                        onClick={() => downloadLatestAsset('https://api.github.com/repos/wgtunnel/desktop/releases/latest', /^wgtunnel-.*-linux-aarch64\.rpm$/i)}
+                        label="ARM64"
                         icon={FaLinux}
                     />
                 </div>
+
+                <Checksums
+                    releaseUrl="https://api.github.com/repos/wgtunnel/desktop/releases/latest"
+                    verifyHref="/docs/desktop/platform-notes#verifying-your-download"
+                    files={[
+                        { label: 'x86_64', regex: /^wgtunnel-.*-linux-x86_64\.rpm$/i },
+                        { label: 'ARM64', regex: /^wgtunnel-.*-linux-aarch64\.rpm$/i },
+                    ]}
+                />
 
                 ```bash
                 sudo rpm -Uvh wgtunnel*.rpm
@@ -217,10 +293,24 @@ import ZapstoreIcon from '../components/icons/ZapstoreIcon';
                 <div className="download-container">
                     <OutlinedIconButton
                         onClick={() => downloadLatestAsset('https://api.github.com/repos/wgtunnel/desktop/releases/latest', /^wgtunnel-.*-linux-x64\.pacman$/i)}
-                        label="Download .pacman"
+                        label="x86_64"
+                        icon={FaLinux}
+                    />
+                    <OutlinedIconButton
+                        onClick={() => downloadLatestAsset('https://api.github.com/repos/wgtunnel/desktop/releases/latest', /^wgtunnel-.*-linux-aarch64\.pacman$/i)}
+                        label="ARM64"
                         icon={FaLinux}
                     />
                 </div>
+
+                <Checksums
+                    releaseUrl="https://api.github.com/repos/wgtunnel/desktop/releases/latest"
+                    verifyHref="/docs/desktop/platform-notes#verifying-your-download"
+                    files={[
+                        { label: 'x86_64', regex: /^wgtunnel-.*-linux-x64\.pacman$/i },
+                        { label: 'ARM64', regex: /^wgtunnel-.*-linux-aarch64\.pacman$/i },
+                    ]}
+                />
 
                 ```bash
                 sudo pacman -U wgtunnel*.pacman
@@ -241,14 +331,28 @@ import ZapstoreIcon from '../components/icons/ZapstoreIcon';
         <div className="download-container">
             <OutlinedIconButton
                 onClick={() => downloadLatestAsset('https://api.github.com/repos/wgtunnel/desktop/releases/latest', /^wgtunnel-.*-linux-x64\.tar\.gz$/i)}
-                label="Download Tarball"
+                label="x86_64"
+                icon={FaLinux}
+            />
+            <OutlinedIconButton
+                onClick={() => downloadLatestAsset('https://api.github.com/repos/wgtunnel/desktop/releases/latest', /^wgtunnel-.*-linux-arm64\.tar\.gz$/i)}
+                label="ARM64"
                 icon={FaLinux}
             />
         </div>
 
+        <Checksums
+            releaseUrl="https://api.github.com/repos/wgtunnel/desktop/releases/latest"
+            verifyHref="/docs/desktop/platform-notes#verifying-your-download"
+            files={[
+                { label: 'x86_64', regex: /^wgtunnel-.*-linux-x64\.tar\.gz$/i },
+                { label: 'ARM64', regex: /^wgtunnel-.*-linux-arm64\.tar\.gz$/i },
+            ]}
+        />
+
         ```bash
-        tar -xzf wgtunnel*-linux-x64.tar.gz
-        cd wgtunnel*-linux-x64/
+        tar -xzf wgtunnel-*-linux-*.tar.gz
+        cd wgtunnel-*-linux-*/
         sudo ./install.sh
         ```
 
@@ -293,6 +397,14 @@ import ZapstoreIcon from '../components/icons/ZapstoreIcon';
                 </div>
 
                 Or, open the `.dmg` and drag **WG Tunnel** into Applications.
+
+                <Checksums
+                    releaseUrl="https://api.github.com/repos/wgtunnel/desktop/releases/latest"
+                    verifyHref="/docs/desktop/platform-notes#verifying-your-download"
+                    files={[
+                        { label: 'macOS', regex: /^wgtunnel-.*-mac-arm64\.dmg$/i },
+                    ]}
+                />
             </InstallMethod>
         </InstallMethods>
 

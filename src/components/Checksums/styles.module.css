@@ -1,0 +1,76 @@
+.checksums {
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+}
+
+.checksums summary {
+    cursor: pointer;
+    color: var(--ifm-link-color);
+    width: fit-content;
+}
+
+.list {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+}
+
+.row {
+    margin-bottom: 0.65rem;
+}
+
+.name {
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+    word-break: break-all;
+}
+
+/* A smaller version of the crypto address cards on the donate page */
+.hashBox {
+    display: flex;
+    align-items: center;
+    padding: 0.35rem 0.35rem 0.35rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.hashBox:hover {
+    background: var(--primary-dim);
+    border-color: rgba(118, 190, 189, 0.35);
+}
+
+.hash {
+    flex: 1;
+    word-break: break-all;
+    font-family: var(--ifm-font-family-monospace);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.iconButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: 0.35rem;
+    padding: 0.35rem;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.iconButton:hover {
+    background: var(--primary-dim);
+    border-color: rgba(118, 190, 189, 0.35);
+    color: var(--primary);
+}
+
+.note {
+    margin: 0.5rem 0 0;
+    color: var(--ifm-color-emphasis-700);
+}

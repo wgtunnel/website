@@ -1,0 +1,18 @@
+.links {
+    margin-top: -0.25rem;
+    font-size: 0.875rem;
+    color: var(--ifm-color-emphasis-700);
+}
+
+.link {
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    color: var(--ifm-link-color);
+    cursor: pointer;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
