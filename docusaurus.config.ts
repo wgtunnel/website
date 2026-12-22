@@ -286,7 +286,7 @@ const config: Config = {
                     ],
                 },
             ],
-            copyright: `Copyright © ${new Date().getFullYear()} ${appName}<br />${appName} is an independent project and isn't affiliated with WireGuard, Amnezia, or Tailscale. "WireGuard" is a registered trademark of Jason A. Donenfeld.`,
+            copyright: `Copyright © ${new Date().getFullYear()} Zane Schepke<br />${appName} and its logo are trademarks of Zane Schepke. Not affiliated with WireGuard, Amnezia or Tailscale. "WireGuard" is a registered trademark of Jason A. Donenfeld.`,
         },
         prism: {
             theme: prismThemes.dracula,
