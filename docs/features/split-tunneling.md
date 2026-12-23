@@ -24,6 +24,12 @@ RCS messaging. Apps that connect to devices on your local network, like LocalSen
 be bypassed too, or use [Exclude LAN Networks](/docs/tunnels#exclude-lan-networks) to keep local
 traffic out of the tunnel for every app.
 
+:::note
+On LineageOS and some other custom ROMs, push notifications can stop arriving while a tunnel that only
+routes some addresses is running. Bypassing **Google Play services** (`com.google.android.gms`) fixes it.
+It's a system app, so turn on **Show system apps** in the menu to find it.
+:::
+
 Desktop doesn't have per-app split tunneling yet. To keep certain destinations out of the tunnel on
 any platform, use [DisallowedIPs](/docs/tunnels#disallowedips) instead.
 
