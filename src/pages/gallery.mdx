@@ -13,15 +13,34 @@ import { FaAndroid, FaDesktop } from 'react-icons/fa';
     aliases={{windows: 'desktop', linux: 'desktop', macos: 'desktop'}}
 >
     <PlatformTab value="android" label="Android" icon={FaAndroid}>
+        ## Phone
+
         <Gallery
             images={[
-                'main_screen',
-                'config_screen',
-                'auto_screen',
-                'settings_screen',
+                '1_tunnels',
+                '2_tunnel_settings',
+                '3_config',
+                '4_auto_tunnel',
+                '5_split_tunneling',
+                '6_settings',
             ].map((name) => ({
                 url: `https://raw.githubusercontent.com/wgtunnel/android/master/fastlane/metadata/android/en-US/images/phoneScreenshots/${name}.png`,
-                alt: name.replace('_', ' '),
+                alt: name.replace(/^\d+_/, '').replaceAll('_', ' '),
+            }))}
+        />
+
+        ## TV
+
+        <Gallery
+            wide
+            images={[
+                '1_tunnels',
+                '2_tunnel_settings',
+                '3_auto_tunnel',
+                '4_settings',
+            ].map((name) => ({
+                url: `https://raw.githubusercontent.com/wgtunnel/android/master/fastlane/metadata/android/en-US/images/tvScreenshots/${name}.png`,
+                alt: `TV ${name.replace(/^\d+_/, '').replaceAll('_', ' ')}`,
             }))}
         />
     </PlatformTab>
