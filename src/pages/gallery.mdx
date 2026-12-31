@@ -21,7 +21,6 @@ import { FaAndroid, FaDesktop } from 'react-icons/fa';
                 '2_tunnel_settings',
                 '3_config',
                 '4_auto_tunnel',
-                '5_split_tunneling',
                 '6_settings',
             ].map((name) => ({
                 url: `https://raw.githubusercontent.com/wgtunnel/android/master/fastlane/metadata/android/en-US/images/phoneScreenshots/${name}.png`,
@@ -48,9 +47,15 @@ import { FaAndroid, FaDesktop } from 'react-icons/fa';
     <PlatformTab value="desktop" label="Desktop" icon={FaDesktop}>
         <Gallery
             wide
-            images={['main_screen'].map((name) => ({
+            images={[
+                '1_tunnels',
+                '2_tunnel_settings',
+                '3_live_tunnel',
+                '4_auto_tunnel',
+                '5_settings',
+            ].map((name) => ({
                 url: `https://raw.githubusercontent.com/wgtunnel/desktop/master/assets/screenshots/${name}.png`,
-                alt: name.replace('_', ' '),
+                alt: `Desktop ${name.replace(/^\d+_/, '').replaceAll('_', ' ')}`,
             }))}
         />
     </PlatformTab>
