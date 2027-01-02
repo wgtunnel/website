@@ -1,8 +1,5 @@
 .features {
-  display: flex;
-  align-items: center;
-  padding: 2rem 0;
-  width: 100%;
+  padding: 1rem 0 0;
 }
 
 .featureSvg {
@@ -75,4 +72,28 @@
 
 .learnMore:hover {
   text-decoration: underline;
+}
+
+/* The project itself, a full-width row under the feature cards */
+.independent {
+  display: block;
+  margin-top: 1rem;
+  padding: 1rem;
+  background-color: var(--background);
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.independent:hover,
+.independent:focus-visible {
+  color: inherit;
+  text-decoration: none;
+  background-color: var(--surface-elevated);
+}
+
+.independent:hover .featureTitle,
+.independent:focus-visible .featureTitle {
+  color: var(--primary);
 }

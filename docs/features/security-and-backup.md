@@ -32,16 +32,25 @@ Set a screen lock again, or switch to an app PIN to restore the lock.
 Blocks screenshots and screen recording of screens that show keys or server
 addresses. The main tunnel list is only protected while it's showing endpoints.
 
-## Backup and Restore <Android /> {/* #backup-and-restore */}
+## Backup and Restore {/* #backup-and-restore */}
 
-**Backup and restore** in Settings saves all of WG Tunnel's data (tunnels, settings,
-and auto-tunneling rules) to a single file in Downloads. Set a password to encrypt the backup, and
-you'll need that same password to restore it.
+**Backup and restore** in Settings saves all of WG Tunnel's data (tunnels, settings, and
+auto-tunneling rules) to a single file. Set a password of at least 10 characters to encrypt the
+backup, and you'll need that same password to restore it. Without a password, anyone with the file
+can read your tunnels' private keys.
 
-A backup can only be restored on the same or a newer version of the app.
+Restoring replaces all your tunnels and settings with the backup's. A backup can only be restored on
+the same or a newer version of the app, and only on the same platform, so an Android backup can't be
+restored on desktop or the other way around.
 
-<Desktop /> Backup and restore isn't available on desktop yet. To save your tunnels, export them
-instead (see [Import and Export](/docs/tunnels#import-and-export)).
+You choose where to save the backup, as a `.zip` file.
+
+- <Android /> If the device has no file picker, as on some Android TV devices, the backup is saved in
+  Downloads instead.
+- <Desktop /> Restoring needs the WG Tunnel service running, since it stops any active tunnels and
+  auto-tunneling first. Quit WG Tunnel and open it again to finish restoring. A backup from another operating system restores without its
+  [split tunneling](/docs/split-tunneling#desktop) app lists and blocked apps, since program paths
+  differ between systems.
 
 ## Encrypted Storage <Desktop /> {/* #encrypted-storage */}
 

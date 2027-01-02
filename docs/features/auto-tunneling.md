@@ -40,6 +40,11 @@ tunnel rules, moving to a different access point counts as a different network.
   network's range, doesn't turn the tunnel off and on.
 - **Delay switching on Android Auto** <Android />: Waits 30 seconds before reacting while Android Auto is
   connected, since some cars turn their Wi-Fi on and off repeatedly.
+- **Don't take over another VPN** <Android />: Off by default. With it on, auto-tunneling waits while
+  another VPN app is connected, and starts once that VPN disconnects. With it off, another VPN app
+  starting counts as a [manual override](#manual-override), and auto-tunneling takes back over on the
+  next network change. In Local proxy mode, auto-tunneling doesn't wait, since a proxy runs alongside
+  another VPN.
 - **Start on boot**: see [Startup and Quick Access](/docs/startup-and-quick-access).
 
 ## Network Priority
@@ -49,7 +54,9 @@ Wi-Fi and Ethernet.
 
 Android and macOS treat the Wi-Fi name (SSID) as location data, so reading it needs location
 permission. On Android, see [Wi-Fi Detection Method](#wi-fi-detection-method-android-only) for ways
-around that.
+around that. The Auto-Tunneling screen on Android shows whether WG Tunnel can read your Wi-Fi details,
+and if it can't, walks you through fixing it, with location permission or one of the options where location
+is not needed.
 
 ### Wi-Fi Detection Method <Android /> {/* #wi-fi-detection-method-android-only */}
 
@@ -115,3 +122,36 @@ the network is skipped. If tunnels still tie, the one higher in your tunnel list
 
 On Ethernet and mobile data, the tunnel set for that network type starts, or your default tunnel if
 none is set.
+
+## Tunnel Fallback
+
+When a tunnel can't reach its server, auto-tunneling can switch to another tunnel or stop it, instead
+of leaving [recovery](/docs/tunnel-recovery) to keep retrying. Turn on **Tunnel fallback** in the
+auto-tunneling settings, then set it up in each tunnel's settings:
+
+- **Behavior**: what happens when the tunnel can't reach its server.
+  - **Keep retrying** (the default): recovery keeps trying to reconnect.
+  - **Fall back**: switch to another tunnel.
+  - **Stop**: stop the tunnel until the network changes. This isn't available with the
+    [kill switch](/docs/kill-switch) on, so the tunnel keeps retrying instead.
+- **When**: when the tunnel counts as unreachable.
+  - **After one recovery attempt**: recovery tries each of its options once first, like a
+    [dynamic DNS](/docs/tunnel-recovery#dynamic-dns-recovery) update or an
+    [IPv4 or IPv6 fallback](/docs/tunnel-recovery#ipv6-fallback-and-restore), then one
+    [seamless bounce](/docs/tunnel-recovery#seamless-recovery), which reconnects without tearing
+    down the tunnel interface, so no traffic gets out.
+  - **Right away**: once the tunnel has been failing for the seamless recovery delay.
+- **Fall back to**: up to 3 tunnels you choose, tried in order, or any tunnel in a
+  [group](/docs/tunnels#tunnel-list), tried in the group's order.
+
+A fallback tunnel that doesn't connect within about 15 seconds is skipped for the next one. The last one is never
+skipped, and stays up while recovery keeps trying. The app tells you when it switches or stops a
+tunnel, and which tunnel was unreachable.
+
+A tunnel that failed stays skipped for as long as you're on the same network, so auto-tunneling
+doesn't keep switching back to a tunnel that's still broken. When you connect to a different network,
+or the network's internet comes back after dropping, every tunnel gets a fresh try, starting with the
+original tunnel.
+
+Fallback only applies to tunnels auto-tunneling starts. A tunnel you start by hand gets recovery only.
+For a [multihop](/docs/multihop) tunnel, the entry and exit count as one tunnel.

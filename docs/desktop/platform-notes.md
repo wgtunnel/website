@@ -35,6 +35,8 @@ Requires macOS 13 (Ventura) or later.
 - **Wi-Fi names**: macOS only shares the connected Wi-Fi name with apps that have Location Services
   permission. [Auto-tunneling](/docs/auto-tunneling) Wi-Fi rules need it. WG Tunnel never tracks your
   location.
+- **Private files**: Exports, like tunnels, logs, and backups, and WG Tunnel's data folder can only
+  be read by your user account.
 - **Virtual machines**: VMs using NAT (shared) networking, like UTM or Parallels, go through the
   tunnel. The kill switch lets their traffic into the tunnel, but blocks it from going out your
   regular connection, so with no tunnel up, VMs are blocked too.
@@ -43,6 +45,11 @@ Requires macOS 13 (Ventura) or later.
 
 - **Architectures**: x86_64 and arm64.
 - **Wayland**: The UI supports Wayland natively, and falls back to X11 automatically.
+- **Title bar**: **Title bar** (under **Appearance**) is **Automatic** by default, which hides the
+  app's title bar on tiling window managers like Hyprland or Sway. Choose **Show** or **Hide** to
+  override it.
+- **Private files**: Exports, like tunnels, logs, and backups, and WG Tunnel's data folder can only
+  be read by your user account.
 - **Firewall**: Requires `nftables` or `iptables-nft`.
 - **Service**: The daemon starts at boot on `systemd`-based distributions. On Arch, following its
   packaging guidelines, the package doesn't enable the service, so start it once yourself:

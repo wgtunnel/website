@@ -32,14 +32,27 @@ To export, select tunnels (or a whole group) and export them as a zip.
 
 <Android /> A tunnel's config can also be shown as a QR code to import on another device.
 
+### Replace Config and Update Keys <Android /> {/* #replace-config-and-update-keys */}
+
+When your VPN provider or server gives you a new config for a tunnel you already have, update the
+tunnel instead of adding a new one. Both are in the config editor's menu, and take the new config from
+a file, the clipboard, or a QR code:
+
+- **Replace config** replaces the tunnel's whole config with the new one. The tunnel's other settings,
+  like its name, auto-tunneling rules, and split tunneling, stay the same.
+- **Update keys** only takes the private key and the peers' keys from the new config. Peers are
+  matched in order, and everything else stays the same. If the new config looks like it's for a
+  different server, WG Tunnel warns you first.
+
 ## Tunnel List
 
 - **Groups**: select tunnels and choose **Move to group** to organize them. A group can be exported
   as a whole.
 - **Rename**: on desktop, right click a tunnel or press F2, or click the title in its settings.
 - **Tunnel details**: choose what's shown under a running tunnel, like uptime, endpoint, transfer
-  stats, and recovery attempts, under **Appearance**.
-- **Ping servers** <Android />: check which of your servers respond, from the tunnel list's menu.
+  stats with the current speed, and recovery attempts, under **Appearance**.
+- **Ping servers**: check which of your servers respond, from the tunnel list's menu on Android or the
+  ping button above the tunnel list on desktop.
 
 ### Status Indicator
 
@@ -47,11 +60,15 @@ Each tunnel shows a colored status indicator:
 
 - **Green**: Connected, with a healthy handshake.
 - **Yellow**: Starting, resolving the server address, or otherwise not fully connected yet.
-- **Red**: Handshake failures.
+- **Red**: Failing. At least one peer isn't completing handshakes.
 - **Gray**: Off or bouncing the tunnel.
 
 The status comes straight from the tunnel engine's handshake and endpoint resolution state, not from
 pinging the server.
+
+Each peer's health is tracked on its own, so a tunnel with several peers shows as failing when any one
+of them fails. With peer details shown, a failing peer also shows why, like **no response**,
+**unreachable**, **blocked**, **rejected**, or **server busy**.
 
 ## Configuration
 
@@ -88,7 +105,8 @@ RekeyTimeout = 4-6
 RejectAfterTime = 170-190
 KeepaliveTimeout = 9-11
 MaxHandshakeAttempts = 16-20
-# Android only (optional): IncludedApplications OR ExcludedApplications, not both
+# Android only (optional): IncludedApplications OR ExcludedApplications, not both.
+# Desktop keeps its app lists in the app instead
 # IncludedApplications = org.mozilla.firefox, org.telegram.messenger
 ExcludedApplications = com.google.android.projection.gearhead, com.google.android.apps.chromecast.app
 # Rooted Android or desktop only (optional)
@@ -135,7 +153,8 @@ A few things to know:
   `wg-quick` configs, but have no effect.
 - **Split tunneling**: set either `IncludedApplications` (only these apps use the tunnel) or
   `ExcludedApplications` (these apps bypass it), never both, since Android doesn't allow a VPN to have
-  both. Desktop ignores them. See [Split Tunneling](/docs/split-tunneling#config-fields).
+  both. Desktop ignores them and keeps its app lists in the app. See
+  [Split Tunneling](/docs/split-tunneling#config-fields).
 
 The AmneziaWG values above are only an example of the syntax. Values marked server-side in AmneziaWG's
 docs must match your server, and `HeaderProtectionKey` needs `S1` to `S4` each set to 12 or more. See
@@ -177,11 +196,16 @@ Any WireGuard app can use that file. When you import it back into WG Tunnel, the
 turn back into `AllowedIPs` and `DisallowedIPs`, as long as they still produce the same ranges. If the
 `AllowedIPs` were edited in another app, that edit is kept instead.
 
-### Exclude LAN Networks <Android /> {/* #exclude-lan-networks */}
+### Exclude LAN Networks {/* #exclude-lan-networks */}
 
-In the Peer section's menu, **Exclude LAN Networks** sets `AllowedIPs` to every public address range,
-leaving private ranges (like `192.168.0.0/16` and `10.0.0.0/8`) outside the tunnel so local devices
-stay reachable. For other ranges, use [DisallowedIPs](#disallowedips).
+Keeps private ranges (like `192.168.0.0/16` and `10.0.0.0/8`) outside the tunnel, so printers, file
+shares, and other local devices stay reachable. For other ranges, use [DisallowedIPs](#disallowedips).
+
+- <Android /> **Exclude LAN** in a peer's menu sets `AllowedIPs` to every public
+  address range.
+- <Desktop /> **Exclude LAN** in the config editor's menu adds the private ranges to each peer's
+  `DisallowedIPs`, leaving out the tunnel's own DNS servers so DNS stays in the tunnel. With the
+  [kill switch](/docs/kill-switch#desktop) on, also turn on **Allow LAN traffic**.
 
 ### Amnezia Quick Actions
 
@@ -233,8 +257,9 @@ These settings use one set of values for every tunnel, instead of editing each c
 
 - **Amnezia for all tunnels** (under **Advanced**): every [AmneziaWG](/docs/amneziawg) key.
 - **DNS servers for all tunnels** (under **DNS settings**): the `DNS` line.
-- **App split tunneling for all tunnels** <Android /> (under **Advanced**): the
-  [split tunneling](/docs/split-tunneling) app lists.
+- **App split tunneling for all tunnels** on Android, or **Split tunneling for all tunnels** on
+  desktop (under **Advanced**): the [split tunneling](/docs/split-tunneling#apply-to-every-tunnel)
+  mode and app list.
 
 :::note
 While one is on, its values are used in place of each tunnel's own when the tunnel runs. This

@@ -23,16 +23,14 @@ function HomepageSponsors() {
                         <h2 className={styles.subHeader}>Sponsors</h2>
                     </div>
                 </div>
-                <div className={styles.sponsorsBody}>
-                    <p className={styles.sponsorsIntro}>
-                        WG Tunnel would not be possible without the sponsors that keep it going. Thank you so much to everyone who supports the project, publicly and privately! ❤️
-                    </p>
-                    <Sponsors compact />
-                    <OutlinedIconButton
-                        onClick={() => { history.push('/sponsors'); }}
-                        label="Become a sponsor"
-                    />
-                </div>
+                <p className={styles.sponsorsIntro}>
+                    WG Tunnel would not be possible without the sponsors that keep it going. Thank you so much to everyone who supports the project, publicly and privately! ❤️
+                </p>
+                <Sponsors compact />
+                <OutlinedIconButton
+                    onClick={() => { history.push('/sponsors'); }}
+                    label="Become a sponsor"
+                />
             </div>
         </section>
     );

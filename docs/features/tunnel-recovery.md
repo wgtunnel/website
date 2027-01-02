@@ -8,7 +8,9 @@ slug: /tunnel-recovery
 WG Tunnel is built to keep you protected and connected through network changes, server changes, and
 unreliable connections, without ever opening a leak window. This page covers how a running tunnel
 recovers. For how a tunnel starts, see
-[Deferred Endpoint Bootstrapping](/docs/deferred-endpoint-bootstrapping).
+[Deferred Endpoint Bootstrapping](/docs/deferred-endpoint-bootstrapping). To have auto-tunneling
+switch to another tunnel when a server stays unreachable, see
+[Tunnel Fallback](/docs/auto-tunneling#tunnel-fallback).
 
 ## Seamless Recovery
 

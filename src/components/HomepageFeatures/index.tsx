@@ -1,6 +1,6 @@
 import React, {ReactNode} from 'react';
 import clsx from 'clsx';
-import { MdOutlineBolt, MdDns, MdDesktopWindows, MdSwapHoriz, MdOutlineCallMerge } from 'react-icons/md'
+import { MdOutlineBolt, MdDns, MdDesktopWindows, MdSwapHoriz, MdOutlineCallMerge, MdCallSplit } from 'react-icons/md'
 import { LiaExchangeAltSolid } from 'react-icons/lia'
 import { BiSolidLockAlt } from 'react-icons/bi'
 import { PiShieldWarningBold, PiCodeBold } from 'react-icons/pi'
@@ -68,6 +68,16 @@ const FeatureList: FeatureItem[] = [
     ),
   },
   {
+    title: 'Split Tunneling',
+    link: '/docs/split-tunneling',
+    Svg: MdCallSplit,
+    description: (
+      <>
+        Choose which apps use the tunnel and which bypass it, per tunnel or for all of them, on Android and desktop.
+      </>
+    ),
+  },
+  {
     title: 'Local Proxy Mode',
     link: '/docs/app-modes#proxy',
     Svg: LiaExchangeAltSolid,
@@ -97,16 +107,6 @@ const FeatureList: FeatureItem[] = [
         </>
     ),
   },
-  {
-    title: 'Open Source & Independent',
-    link: '/about',
-    Svg: PiCodeBold,
-    description: (
-      <>
-        Fully open source, with no telemetry, ads, or proprietary code. Funded by donations, mostly small-dollar contributions from the community, with no investors and no strings attached.
-      </>
-    ),
-  },
 ];
 
 function Feature({ title, link, Svg, description }: FeatureItem) {
@@ -125,19 +125,26 @@ function Feature({ title, link, Svg, description }: FeatureItem) {
 
 export default function HomepageFeatures(): ReactNode {
   return (
-    <section className={styles.features}>
-      <div className="container">
+    <div className={styles.features}>
         <div className="row">
           {FeatureList.map((props, idx) => (
             <Feature key={idx} {...props} />
           ))}
         </div>
+        <Link to="/about" className={styles.independent}>
+          <div className={styles.headerRow}>
+            <PiCodeBold className={styles.featureSvg} role="img" />
+            <Heading as="h3" className={styles.featureTitle}>Open Source & Independent</Heading>
+          </div>
+          <p className={styles.featureDescription}>
+            Fully open source, with no telemetry, ads, or proprietary code. Funded by donations, mostly small-dollar contributions from the community, with no investors and no strings attached.
+          </p>
+        </Link>
         <div className={styles.allFeatures}>
           <Link to="/docs/features" className={styles.learnMore}>
             See all features →
           </Link>
         </div>
-      </div>
-    </section>
+    </div>
   );
 }

@@ -92,7 +92,7 @@ this exception, so other apps can't use it to slip past the tunnel.
     network.
   - **Custom DoH, DoT, or plain resolver**: WG Tunnel opens its own socket and marks it with Android's
     VPN protection (`VpnService.protect`), which only the VPN app can do, so the socket skips the VPN.
-    In Local proxy mode without Lockdown, there's no VPN to skip, so it's a regular socket.
+    In Local proxy mode without the kill switch, there's no VPN to skip, so it's a regular socket.
 - <Linux /> Lookup sockets get a firewall mark that only a process with network admin rights, like the
   daemon, can set. A routing rule sends marked traffic to your regular routing table instead of the
   tunnel's, and the kill switch's `nftables` rules let it through.

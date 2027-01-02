@@ -243,7 +243,7 @@ const config: Config = {
                         },
                         {
                             label: 'Blog RSS',
-                            href: '/blog/rss.xml',
+                            href: 'pathname:///blog/rss.xml',
                         },
                     ],
                 },

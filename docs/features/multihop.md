@@ -47,9 +47,14 @@ server, goes through the entry alone. That traffic is encrypted only once, so it
 protection as a regular single tunnel. It's hidden from your local network, but the entry server can
 see where it's going.
 
-## Split tunneling <Android /> {/* #split-tunneling */}
+## Split tunneling {/* #split-tunneling */}
 
-Android gives a VPN a single app list, so in multihop one list covers both hops:
+<Desktop /> The exit tunnel's [split tunneling](/docs/split-tunneling#desktop) and the blocked apps
+apply to both hops. The entry tunnel's app list is ignored, so if the entry connects through another
+app, such as a proxy, add that app to the exit tunnel's bypassed apps to keep its traffic from
+looping back into the tunnel.
+
+<Android /> Android gives a VPN a single app list, so in multihop one list covers both hops:
 
 - **The exit tunnel's** [split tunneling](/docs/split-tunneling) applies.
 - **Apps the entry tunnel bypasses** stay outside the VPN for both hops. If the entry tunnel

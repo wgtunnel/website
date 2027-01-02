@@ -42,13 +42,9 @@
   font-size: 1.5rem;
   font-weight: 600;
   margin-bottom: 0.25rem;
-  margin-left: 2.5rem;
   color: var(--text);
 }
 
-.sponsorsBody {
-  margin: 0 2.5rem;
-}
 
 .sponsorsIntro {
   margin: 0.5rem 0 0;

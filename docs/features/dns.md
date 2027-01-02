@@ -125,8 +125,8 @@ tunnel, so names on the tunnel's network resolve without listing them yourself.
 
 ### How Tunnel DNS Is Answered (FakeDNS)
 
-With any Tunnel DNS mode other than **Default**, and always in [Lockdown](/docs/kill-switch#android-lockdown),
-WG Tunnel answers DNS itself instead of passing queries to the servers in your config:
+With any Tunnel DNS mode other than **Default**, and always in VPN mode with the
+[kill switch](/docs/kill-switch#in-vpn-mode) on <Android />, WG Tunnel answers DNS itself instead of passing queries to the servers in your config:
 
 1. Your device's DNS server is set to a placeholder address inside the tunnel, `198.18.0.2` (and
    `2001:db8::53` when the tunnel has IPv6). Nothing actually listens there.
@@ -154,7 +154,7 @@ Answer returned to the app
 Queries to your resolver are sent through the tunnel. If the tunnel's network isn't ready, they fail
 rather than going out your regular connection.
 
-In Lockdown with Tunnel DNS mode **Default**, the built-in resolver sends plain DNS to the servers in your
+With the kill switch on and Tunnel DNS mode **Default**, the built-in resolver sends plain DNS to the servers in your
 tunnel's `DNS` line, so a tunnel there needs at least one DNS server.
 
 The built-in resolver only answers regular DNS over UDP, not DNS over TCP. Normally, when an answer is
